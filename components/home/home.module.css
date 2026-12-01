@@ -1,0 +1,1566 @@
+/* Pidro Game Website (v2)
+   A card-game poster, real screenshot reel, and folded card-box rules leaflet.
+   Zero SaaS navbar, zero feature-card grids, zero checkmark lists. */
+
+.page {
+  --room-deep: #041326;
+  --room: #061c38;
+  --felt-hi: #1864a3;
+  --felt: #0f528d;
+  --felt-mid: #0b3c6c;
+  --felt-deep: #07294d;
+  --rail-hi: #144070;
+  --rail-lo: #05162c;
+
+  --brass-hi: #f8e4a8;
+  --brass: #e4b247;
+  --brass-lo: #bd8324;
+  --brass-deep: #7f510d;
+  --gold: #ffd447;
+  --gold-soft: #f6dc84;
+
+  --paper: #f5efe2;
+  --paper-hi: #faf6ec;
+  --paper-rule: #d9ceb7;
+  --ink: #0a2037;
+  --ink-soft: #2e4863;
+
+  --text: #f3f7fb;
+  --text-soft: #d2e3f2;
+  --text-muted: #98b5d1;
+  --line: rgba(186, 224, 255, 0.15);
+  --line-gold: rgba(246, 214, 128, 0.28);
+
+  --red: #c8102e;
+  --team-us: #b8c6ff;
+  --team-them: #ffb4b9;
+  --live-green: #4ade80;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  width: 100%;
+  font-family: var(--font-nunito), system-ui, -apple-system, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.56;
+  color: var(--text);
+  background: var(--room-deep);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Override the legacy root layout's <main> and body padding ONLY on / */
+:global(body):has(.page) {
+  padding-bottom: 0 !important;
+  background: #041326 !important;
+}
+
+:global(main):has(.page) {
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   ACT 1: Full-Bleed Blue-Felt Card Table Poster (No Navbar Bar)
+   ========================================================================== */
+
+.heroPoster {
+  position: relative;
+  min-height: min(46rem, 92svh);
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(65% 75% at 62% 0%, rgba(255, 214, 156, 0.14), transparent 62%),
+    linear-gradient(180deg, #072244 0%, #051833 55%, #041326 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Full-bleed curved oval card table filling the entire hero viewport */
+.posterTableLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.posterRail {
+  position: absolute;
+  left: -16vw;
+  right: -16vw;
+  top: clamp(3.2rem, 7vh, 5.2rem);
+  bottom: -48vh;
+  border-radius: 50%;
+  padding: clamp(18px, 2.2vw, 30px);
+  background: linear-gradient(180deg, var(--rail-hi) 0%, #082344 50%, var(--rail-lo) 100%);
+  box-shadow:
+    0 0 0 1px rgba(186, 224, 255, 0.14),
+    inset 0 2px 8px rgba(186, 224, 255, 0.14),
+    0 -14px 40px rgba(2, 10, 22, 0.52);
+}
+
+.posterFelt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(
+    74% 62% at 54% 26%,
+    var(--felt-hi) 0%,
+    var(--felt) 42%,
+    var(--felt-mid) 74%,
+    var(--felt-deep) 100%
+  );
+  box-shadow:
+    inset 0 0 110px rgba(2, 12, 26, 0.72),
+    inset 0 0 18px rgba(2, 12, 26, 0.9);
+}
+
+.posterCloth {
+  position: absolute;
+  inset: 0;
+  background: url("/home/cloth.png") center / 560px repeat;
+  mix-blend-mode: soft-light;
+  opacity: 0.56;
+}
+
+.posterLamp {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    52% 42% at 62% 24%,
+    rgba(255, 208, 148, 0.2),
+    rgba(255, 208, 148, 0.06) 54%,
+    transparent 82%
+  );
+}
+
+.posterGrain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.13;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 -0.2'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+}
+
+/* Unboxed floating top-right links over the dark room above the rail */
+.cornerControls {
+  position: absolute;
+  top: clamp(0.85rem, 2vw, 1.35rem);
+  right: clamp(1rem, 3vw, 2.25rem);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.page .cornerLink {
+  color: rgba(210, 227, 242, 0.85);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: 0 2px 8px rgba(2, 10, 22, 0.7);
+  transition: color 140ms var(--ease-out);
+}
+
+.page .cornerLink:hover {
+  color: var(--gold);
+}
+
+.langSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(4, 18, 36, 0.62);
+  box-shadow: inset 0 0 0 1px rgba(186, 224, 255, 0.18);
+}
+
+.langItem,
+.langItemOn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.15rem;
+  min-height: 1.85rem;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-decoration: none !important;
+}
+
+.page .langItem {
+  color: var(--text-muted);
+}
+
+.page .langItem:hover {
+  color: var(--text);
+}
+
+.page .langItemOn,
+.page .langItemOn:hover,
+.page .langItemOn:active {
+  color: var(--ink) !important;
+  background: linear-gradient(180deg, #ffeb94 0%, var(--gold) 55%, #ebb027 100%);
+}
+
+/* Real consented players perched around the viewport's curved rail */
+.railSeat {
+  position: absolute;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.railNorth {
+  top: clamp(1.35rem, 3.6vh, 2.9rem);
+  left: 65%;
+  transform: translateX(-50%);
+}
+
+.railWest {
+  left: -1.1rem;
+  top: 52%;
+  transform: translateY(-50%);
+}
+
+.railEast {
+  right: -1.1rem;
+  top: 52%;
+  transform: translateY(-50%);
+}
+
+.railAvatar {
+  border-radius: 50%;
+  padding: 3px;
+  box-shadow:
+    0 0 0 4px rgba(4, 20, 40, 0.7),
+    0 10px 24px rgba(2, 10, 22, 0.6);
+}
+
+.railAvatar img {
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ringUs {
+  background: var(--team-us);
+}
+
+.ringThem {
+  background: var(--team-them);
+}
+
+.railName {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text);
+  text-shadow: 0 2px 10px rgba(2, 10, 22, 0.85);
+}
+
+/* Main poster foreground sitting directly on the felt */
+.posterInner {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(5.5rem, 11vh, 7.5rem) clamp(1.25rem, 5vw, 4rem) clamp(3.25rem, 7vh, 4.75rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.posterBrand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.posterLogo {
+  width: clamp(14rem, 26vw, 22.5rem);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 32px rgba(2, 10, 22, 0.56));
+}
+
+.posterHeadline {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: clamp(2.05rem, 4.1vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.06;
+  color: var(--text);
+  max-width: 16ch;
+  text-wrap: balance;
+  text-shadow: 0 4px 20px rgba(2, 10, 22, 0.58);
+}
+
+.posterGold {
+  color: var(--gold);
+  text-shadow:
+    0 2px 0 var(--brass-deep),
+    0 8px 22px rgba(2, 10, 22, 0.52);
+}
+
+.posterFoot {
+  margin: 1.25rem 0 0;
+  max-width: 44ch;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--text);
+  font-weight: 600;
+  text-shadow: 0 2px 8px rgba(2, 10, 22, 0.55);
+}
+
+.posterFootSoft {
+  color: var(--text-soft);
+  font-weight: 500;
+}
+
+/* Giant vectorized trick cards directly on the open blue felt */
+.posterCards {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.trickCluster {
+  position: relative;
+  width: min(31rem, 100%);
+  aspect-ratio: 1.08 / 1;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1100px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.feltCard {
+  position: absolute;
+  width: clamp(6.6rem, 14.5vw, 10.6rem);
+  aspect-ratio: 336 / 466;
+  filter: drop-shadow(0 18px 26px rgba(2, 10, 22, 0.56));
+  transition: transform 240ms var(--ease-out);
+}
+
+.feltCard img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.feltCardN {
+  left: 52%;
+  top: 2%;
+  transform: translateX(-50%) rotateX(18deg) rotate(-11deg);
+}
+
+.feltCardW {
+  left: 20%;
+  top: 26%;
+  transform: translateX(-50%) rotateX(18deg) rotate(13deg);
+}
+
+.feltCardE {
+  left: 80%;
+  top: 22%;
+  transform: translateX(-50%) rotateX(18deg) rotate(-10deg);
+}
+
+.feltCardS {
+  left: 52%;
+  top: 44%;
+  z-index: 4;
+  transform: translateX(-50%) rotateX(10deg) rotate(9deg);
+  filter: drop-shadow(0 28px 36px rgba(2, 10, 22, 0.66));
+  animation: snapDeal 320ms var(--ease-out) both;
+}
+
+@media (hover: hover) {
+  .trickCluster:hover .feltCardS {
+    transform: translateX(-50%) translateY(-8px) rotateX(6deg) rotate(7deg) scale(1.03);
+  }
+}
+
+@keyframes snapDeal {
+  from {
+    opacity: 0.35;
+    transform: translateX(-50%) translateY(34px) scale(1.08) rotateX(4deg) rotate(14deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1) rotateX(10deg) rotate(9deg);
+  }
+}
+
+/* ---------- Yellow Brass Store Buttons (kept & tuned) ---------- */
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.7rem;
+}
+
+.storesCentered {
+  justify-content: center;
+}
+
+.storeBtn {
+  display: inline-flex;
+  min-width: 12.25rem;
+  padding: 3px;
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    var(--brass-hi) 0%,
+    var(--brass) 35%,
+    var(--brass-lo) 70%,
+    var(--brass-deep) 100%
+  );
+  box-shadow:
+    0 12px 26px rgba(2, 10, 22, 0.48),
+    0 2px 4px rgba(2, 10, 22, 0.35);
+  text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 160ms var(--ease-out),
+    filter 160ms var(--ease-out);
+}
+
+.storeBtnFace {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.72rem;
+  padding: 0.72rem 1.35rem;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #ffec9c 0%, var(--gold) 50%, #eea921 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(127, 81, 13, 0.48),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5);
+  color: var(--ink);
+}
+
+.storeBtnText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.08;
+}
+
+.storeBtnSub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.82;
+}
+
+.storeBtnName {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.storeBtnQuiet {
+  background: linear-gradient(
+    180deg,
+    rgba(248, 228, 168, 0.52) 0%,
+    rgba(189, 131, 36, 0.52) 100%
+  );
+  box-shadow: 0 6px 16px rgba(2, 10, 22, 0.32);
+}
+
+.storeBtnQuiet .storeBtnFace {
+  background: linear-gradient(180deg, #0e3866 0%, #072342 100%);
+  box-shadow: inset 0 1px 0 rgba(186, 224, 255, 0.14);
+  color: var(--gold);
+}
+
+@media (hover: hover) {
+  .storeBtn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+}
+
+.storeBtn:active {
+  transform: translateY(1px);
+  filter: brightness(0.97);
+}
+
+@media (max-width: 960px) {
+  .heroPoster {
+    min-height: auto;
+  }
+  .posterRail {
+    left: -38vw;
+    right: -38vw;
+    top: 3.4rem;
+    bottom: -24vh;
+  }
+  .railWest,
+  .railEast {
+    display: none;
+  }
+  .railNorth {
+    left: 24%;
+    top: 1.25rem;
+    display: none;
+  }
+  .posterInner {
+    grid-template-columns: 1fr;
+    padding-top: 4.75rem;
+    padding-bottom: 2.5rem;
+    gap: 1.75rem;
+    text-align: center;
+  }
+  .posterBrand {
+    align-items: center;
+  }
+  .posterHeadline {
+    max-width: 18ch;
+  }
+  .stores {
+    justify-content: center;
+  }
+  .trickCluster {
+    width: min(21rem, 88vw);
+  }
+  .feltCard {
+    width: clamp(5.3rem, 23vw, 7.6rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .stores {
+    width: 100%;
+  }
+  .storeBtn {
+    flex: 1 1 100%;
+  }
+  .cornerControls {
+    gap: 0.85rem;
+  }
+}
+
+/* ==========================================================================
+   OPTIONAL LIVE MINI-TABLE (Only shown at 8+ live tables or ?live=demo)
+   ========================================================================== */
+
+.liveSection {
+  position: relative;
+  z-index: 12;
+  padding: 1.5rem clamp(1.125rem, 4vw, 2.75rem) 0;
+  background: var(--room-deep);
+}
+
+.liveWrap {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.liveDeck {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.5rem 2.25rem;
+  align-items: center;
+  padding: 1.35rem clamp(1.25rem, 3vw, 2rem);
+  border-radius: 22px;
+  background:
+    radial-gradient(60% 100% at 78% 50%, rgba(24, 100, 163, 0.28), transparent 72%),
+    linear-gradient(180deg, #092446 0%, #051830 100%);
+  border: 1px solid var(--line-gold);
+  box-shadow: 0 18px 40px rgba(2, 10, 22, 0.45);
+}
+
+.liveInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.liveEyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.liveDot {
+  width: 0.56rem;
+  height: 0.56rem;
+  border-radius: 50%;
+  background: var(--live-green);
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.18);
+  animation: livePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+.liveWord {
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.liveCount {
+  color: var(--text);
+}
+
+.liveCountMuted {
+  color: var(--text-muted);
+}
+
+.liveMatchBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--line);
+}
+
+.liveMetaLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.liveMatchTitle {
+  color: var(--text-soft);
+}
+
+.liveRuleTag {
+  padding: 0.12rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-gold);
+  background: rgba(255, 212, 71, 0.1);
+  color: var(--gold-soft);
+  font-size: 0.78rem;
+}
+
+.liveHandMeta {
+  font-variant-numeric: tabular-nums;
+}
+
+.liveBidChip {
+  padding: 0.12rem 0.55rem;
+  border-radius: 7px;
+  background: #f5efe2;
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.suitInlineRed {
+  color: var(--red);
+}
+
+.suitInlineDark {
+  color: var(--ink);
+}
+
+.liveScoreRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  background: rgba(3, 14, 28, 0.72);
+  border: 1px solid rgba(186, 224, 255, 0.14);
+}
+
+.liveTeamBlock {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.liveTeamBlockRight {
+  justify-content: flex-end;
+}
+
+.liveTeamLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.liveTeamPts {
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.liveVs {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.pairDot {
+  width: 0.52rem;
+  height: 0.52rem;
+  border-radius: 50%;
+  display: inline-block;
+  flex: none;
+}
+
+.pairUs {
+  background: var(--team-us);
+}
+
+.pairThem {
+  background: var(--team-them);
+}
+
+/* Miniature blue-felt oval card table */
+.miniTableWrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.miniRail {
+  width: 100%;
+  max-width: 24rem;
+  aspect-ratio: 1.62 / 1;
+  border-radius: 999px;
+  padding: 9px;
+  background: linear-gradient(180deg, var(--rail-hi) 0%, #082344 55%, var(--rail-lo) 100%);
+  box-shadow:
+    0 0 0 1px rgba(186, 224, 255, 0.16),
+    inset 0 1px 4px rgba(186, 224, 255, 0.14),
+    0 14px 28px rgba(2, 10, 22, 0.52);
+}
+
+.miniFelt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  background: radial-gradient(
+    75% 75% at 50% 44%,
+    var(--felt-hi) 0%,
+    var(--felt) 52%,
+    var(--felt-deep) 100%
+  );
+  box-shadow:
+    inset 0 0 36px rgba(2, 12, 26, 0.72),
+    inset 0 0 8px rgba(2, 12, 26, 0.85);
+}
+
+.miniCloth {
+  position: absolute;
+  inset: 0;
+  background: url("/home/cloth.png") center / 240px repeat;
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+}
+
+.miniSeat {
+  position: absolute;
+  z-index: 4;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--ink);
+  box-shadow:
+    0 0 0 2px rgba(4, 18, 36, 0.68),
+    0 3px 8px rgba(2, 10, 22, 0.5);
+}
+
+.miniSeatUs {
+  background: var(--team-us);
+}
+
+.miniSeatThem {
+  background: var(--team-them);
+}
+
+.miniSeatN {
+  top: 0.45rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.miniSeatS {
+  bottom: 0.45rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.miniSeatW {
+  left: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.miniSeatE {
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.miniTrump {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: rgba(243, 247, 251, 0.32);
+  text-shadow: 0 2px 10px rgba(2, 10, 22, 0.5);
+}
+
+.miniTrumpRed {
+  color: rgba(235, 56, 78, 0.72);
+}
+
+.miniSlot {
+  position: absolute;
+  z-index: 6;
+  width: 2.95rem;
+  aspect-ratio: 84 / 116;
+  filter: drop-shadow(0 6px 10px rgba(2, 10, 22, 0.55));
+  animation: miniPlay 260ms var(--ease-out) both;
+}
+
+.miniCardSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.miniSlotN {
+  left: 50%;
+  top: 18%;
+  transform: translateX(-50%) rotate(-5deg);
+}
+
+.miniSlotS {
+  left: 50%;
+  bottom: 16%;
+  transform: translateX(-50%) rotate(5deg);
+}
+
+.miniSlotW {
+  left: 24%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-12deg);
+}
+
+.miniSlotE {
+  right: 24%;
+  top: 50%;
+  transform: translateY(-50%) rotate(11deg);
+}
+
+@keyframes miniPlay {
+  from {
+    opacity: 0;
+    scale: 1.16;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (max-width: 860px) {
+  .liveDeck {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .liveScoreRow {
+    padding: 0.65rem 0.85rem;
+  }
+  .liveTeamPts {
+    font-size: 1.45rem;
+  }
+  .miniRail {
+    max-width: 20rem;
+  }
+  .miniSlot {
+    width: 2.55rem;
+  }
+}
+
+/* ==========================================================================
+   ACT 2: Game Screenshot Reel (Big real gameplay viewer)
+   ========================================================================== */
+
+.reelSection {
+  padding: clamp(3rem, 6.5vw, 5rem) 0 clamp(3.25rem, 6.5vw, 5rem);
+  background:
+    radial-gradient(65% 55% at 50% 42%, rgba(20, 88, 146, 0.24), transparent 70%),
+    linear-gradient(180deg, #041326 0%, #071e3a 55%, #041326 100%);
+}
+
+.reelInner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.125rem, 4vw, 2.75rem);
+}
+
+.reelTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.85rem;
+}
+
+.reelHeading {
+  margin: 0;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 400;
+  color: var(--text);
+}
+
+.reelTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.reelTab {
+  min-height: 2.4rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(186, 224, 255, 0.16);
+  background: rgba(5, 22, 42, 0.65);
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reelTab:hover {
+  color: var(--text);
+  border-color: rgba(246, 214, 128, 0.42);
+}
+
+.reelTabOn,
+.reelTabOn:hover,
+.reelTabOn:active,
+.reelTabOn:focus-visible {
+  color: var(--ink);
+  border-color: transparent;
+  background: linear-gradient(180deg, #ffeb94 0%, var(--gold) 55%, #ebb027 100%);
+  box-shadow: 0 4px 12px rgba(2, 10, 22, 0.35);
+}
+
+.reelStageWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reelStage {
+  width: 100%;
+  min-height: clamp(20rem, 48vw, 31rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 3.25rem;
+}
+
+.reelBezel {
+  padding: 3px;
+  border-radius: 30px;
+  background: linear-gradient(
+    160deg,
+    rgba(248, 228, 168, 0.65) 0%,
+    rgba(196, 137, 42, 0.38) 42%,
+    rgba(116, 166, 216, 0.24) 100%
+  );
+  box-shadow:
+    0 28px 60px rgba(2, 10, 22, 0.64),
+    0 0 70px rgba(24, 100, 163, 0.22);
+  transition: max-width 280ms var(--ease-out);
+}
+
+.reelBezelWide {
+  width: 100%;
+  max-width: 52rem;
+}
+
+.reelBezelTall {
+  width: 100%;
+  max-width: 18.5rem;
+}
+
+.reelScreen {
+  padding: 8px;
+  border-radius: 27px;
+  background: #040d18;
+}
+
+.reelShot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  animation: fadeIn 220ms var(--ease-out);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.reelArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid rgba(186, 224, 255, 0.22);
+  background: rgba(5, 22, 42, 0.84);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+.reelArrow:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(8, 34, 64, 0.95);
+}
+
+.reelArrowPrev {
+  left: 0;
+}
+
+.reelArrowNext {
+  right: 0;
+}
+
+.reelCaptionBar {
+  margin-top: 1.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  text-align: center;
+}
+
+.reelCaption {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 1.06rem;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.turnBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-gold);
+  background: rgba(7, 32, 60, 0.85);
+  color: var(--gold-soft);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+.turnBtn:hover {
+  background: rgba(255, 212, 71, 0.14);
+  color: var(--gold);
+}
+
+/* Filmstrip thumbnails */
+.thumbStrip {
+  margin-top: 1.65rem;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.thumb {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid rgba(186, 224, 255, 0.12);
+  background: #05162a;
+  cursor: pointer;
+  opacity: 0.64;
+  transition:
+    opacity 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+.thumb:hover {
+  opacity: 0.92;
+  transform: translateY(-2px);
+}
+
+.thumbOn {
+  opacity: 1;
+  border-color: var(--gold);
+  box-shadow: 0 8px 20px rgba(2, 10, 22, 0.5);
+}
+
+.thumbImg {
+  width: 100%;
+  height: 4.75rem;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.thumbLabel {
+  padding: 0.35rem 0.4rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.thumbOn .thumbLabel {
+  color: var(--gold);
+}
+
+@media (max-width: 780px) {
+  .reelTop {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .reelTabs {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+  .reelTabs::-webkit-scrollbar {
+    display: none;
+  }
+  .reelTab {
+    flex: none;
+  }
+  .reelStage {
+    padding: 0.25rem 0;
+    min-height: 15rem;
+  }
+  .reelArrow {
+    display: none;
+  }
+  .thumbStrip {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   ACT 3: Folded Card-Box Almanac & Rules Leaflet (Warm Ivory Print + SEO)
+   ========================================================================== */
+
+.almanacBand {
+  padding: clamp(2.5rem, 6vw, 4.75rem) clamp(1rem, 4vw, 2.75rem);
+  background: linear-gradient(180deg, #041326 0%, #07203e 50%, #05172d 100%);
+}
+
+.almanacWrap {
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.leaflet {
+  position: relative;
+  border-radius: 22px;
+  padding: clamp(2.75rem, 5vw, 3.75rem) clamp(1.4rem, 5vw, 3.75rem) clamp(2.4rem, 4.5vw, 3.25rem);
+  background: linear-gradient(180deg, var(--paper-hi) 0%, var(--paper) 65%, #eee6d4 100%);
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 0 1px rgba(130, 108, 72, 0.24),
+    inset 0 0 0 8px rgba(255, 252, 245, 0.55),
+    0 24px 56px rgba(2, 10, 22, 0.56);
+}
+
+.leafletIndexTop,
+.leafletIndexBottom {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 0.92;
+  color: var(--red);
+  user-select: none;
+  opacity: 0.82;
+}
+
+.leafletIndexTop {
+  top: 0.95rem;
+  left: 1.05rem;
+}
+
+.leafletIndexBottom {
+  bottom: 0.95rem;
+  right: 1.05rem;
+  transform: rotate(180deg);
+}
+
+.leafletHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+.leafletTitle {
+  margin: 0;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: clamp(1.85rem, 3.4vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.leafletSub {
+  margin: 0.6rem 0 0;
+  max-width: 44ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.scoringRow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.55rem;
+  align-items: end;
+}
+
+.scoreCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.scoreCardImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 5px 10px rgba(10, 32, 55, 0.22));
+}
+
+.scoreCardFive .scoreCardImg {
+  transform: translateY(-0.35rem);
+}
+
+.scoreCardPts {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreCardFive .scoreCardPts {
+  color: var(--red);
+}
+
+.almanacGrid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.85rem 3rem;
+}
+
+.almanacEntry {
+  min-width: 0;
+}
+
+.almanacQ {
+  margin: 0;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.almanacA {
+  margin: 0.45rem 0 0;
+  font-size: 0.97rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.leafletFoot {
+  margin-top: 2.25rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--paper-rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.page .rulesLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #0e4a82;
+  text-decoration: none;
+  border-bottom: 2px solid rgba(14, 74, 130, 0.32);
+  padding-bottom: 0.15rem;
+  transition:
+    border-color 150ms var(--ease-out),
+    gap 150ms var(--ease-out);
+}
+
+.page .rulesLink:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  gap: 0.7rem;
+}
+
+.leafletSignOff {
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 840px) {
+  .leafletHead {
+    grid-template-columns: 1fr;
+  }
+  .almanacGrid {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .scoringRow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem 0.65rem;
+  }
+  .scoreCardFive .scoreCardImg {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   ACT 4: Quiet Store Closing & Clean Footer
+   ========================================================================== */
+
+.closingBand {
+  padding: clamp(2.75rem, 6vw, 4.25rem) clamp(1.125rem, 4vw, 2.75rem);
+  background: linear-gradient(180deg, #05172d 0%, #031020 100%);
+  text-align: center;
+}
+
+.closingInner {
+  max-width: 38rem;
+  margin: 0 auto;
+}
+
+.closingLine {
+  margin: 0;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  font-weight: 400;
+  color: var(--text);
+}
+
+.closingHint {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.footer {
+  background: #031020;
+  border-top: 1px solid rgba(186, 224, 255, 0.1);
+  padding: 2rem clamp(1.125rem, 4vw, 2.75rem) 2.5rem;
+}
+
+.footerInner {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.footerTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+.footerSupport {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-soft);
+}
+
+.page .footerSupport a {
+  color: var(--gold);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page .footerLinks a {
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page .footerLinks a:hover {
+  color: var(--gold);
+}
+
+.footerBottom {
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(186, 224, 255, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.footerLegal,
+.footerIap {
+  margin: 0;
+}
+
+.page .footerIap a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.page .footerIap a:hover {
+  color: var(--gold-soft);
+}
+
+/* ---------- Reduced Motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .feltCardS,
+  .reelShot,
+  .liveDot,
+  .miniSlot {
+    animation: none;
+  }
+  .storeBtn,
+  .feltCard,
+  .reelBezel,
+  .thumb {
+    transition: none;
+  }
+}

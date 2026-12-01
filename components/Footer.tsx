@@ -60,7 +60,7 @@ export default function Footer() {
       <div className="text-[1.1em] mb-[20px] text-center">
         <p>
           Technical Problems? We&apos;re here to help! <br />
-          <Link href="mailto:pidrohelp@gmail.com">Click here</Link>
+          <Link href="/contact">Contact support</Link>
         </p>
         <p>
           - <br />

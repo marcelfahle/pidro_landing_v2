@@ -83,7 +83,7 @@ export default function Navbar({ isLoggedIn, userName }: NavbarProps) {
             </li>
             <li>
               <Link
-                href="mailto:pidrohelp@gmail.com"
+                href="/contact"
                 className="text-white hover:text-[#ffe230]"
               >
                 Contact
@@ -213,7 +213,7 @@ export default function Navbar({ isLoggedIn, userName }: NavbarProps) {
             </li>
             <li>
               <Link
-                href="mailto:pidrohelp@gmail.com"
+                href="/contact"
                 className="text-white hover:text-[#ffe230] block py-2"
                 onClick={toggleMobileMenu}
               >

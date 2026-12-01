@@ -2,9 +2,12 @@
 
 import { usePathname } from "next/navigation";
 
-// /beta and /new are single-purpose pages: no site navigation around them.
+// These parlor pages render their own clean chrome instead of the legacy navbar/footer.
+const CUSTOM_CHROME =
+  /^\/(sv|how-to-play-pidro|regler|contact|kontakt|beta|new)(\/|$)/;
+
 export default function HideOnBeta({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  if (/^\/(beta|new)(\/|$)/.test(pathname)) return null;
+  if (pathname === "/" || CUSTOM_CHROME.test(pathname)) return null;
   return <>{children}</>;
 }

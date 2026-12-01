@@ -1,0 +1,766 @@
+.page {
+  --room-deep: #041326;
+  --felt-hi: #1864a3;
+  --felt: #0f528d;
+  --felt-deep: #07294d;
+  --rail-hi: #144070;
+  --rail-lo: #05162c;
+  --gold: #ffd447;
+  --gold-soft: #f6dc84;
+  --line: rgba(186, 224, 255, 0.15);
+  --line-gold: rgba(246, 214, 128, 0.3);
+  --paper: #f5efe2;
+  --paper-hi: #faf6ec;
+  --paper-rule: #d9ceb7;
+  --ink: #0a2037;
+  --ink-soft: #2e4863;
+  --text: #f3f7fb;
+  --text-soft: #d2e3f2;
+  --text-muted: #98b5d1;
+  --red: #c8102e;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  width: 100%;
+  min-height: 100svh;
+  font-family: var(--font-nunito), system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(65% 50% at 50% 0%, rgba(24, 100, 163, 0.35), transparent 62%),
+    linear-gradient(180deg, #072244 0%, #041326 35%, #041326 100%);
+  overflow-x: clip;
+}
+
+:global(body):has(.page) {
+  padding-bottom: 0 !important;
+  background: #041326 !important;
+}
+
+:global(main):has(.page) {
+  max-width: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.125rem, 4vw, 2.75rem);
+}
+
+/* ---------- Top Floating Row ---------- */
+
+.topRow {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.25rem clamp(1.125rem, 4vw, 2.75rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.page .backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-soft);
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-decoration: none;
+}
+
+.page .backLink:hover {
+  color: var(--gold);
+}
+
+.topRight {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.page .topLink {
+  color: var(--text-soft);
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-decoration: none;
+}
+
+.page .topLink:hover {
+  color: var(--gold);
+}
+
+.langSwitch {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(4, 18, 36, 0.65);
+  box-shadow: inset 0 0 0 1px rgba(186, 224, 255, 0.18);
+}
+
+.langOn,
+.langOff {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.15rem;
+  min-height: 1.85rem;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: none !important;
+}
+
+.page .langOff {
+  color: var(--text-muted);
+}
+
+.page .langOff:hover {
+  color: var(--text);
+}
+
+.page .langOn,
+.page .langOn:hover {
+  color: var(--ink) !important;
+  background: linear-gradient(180deg, #ffeb94 0%, var(--gold) 55%, #ebb027 100%);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem) clamp(1.125rem, 4vw, 2.75rem) clamp(2rem, 4vw, 3rem);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: clamp(2.25rem, 5vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.06;
+  color: var(--gold);
+  text-shadow: 0 4px 20px rgba(2, 10, 22, 0.55);
+}
+
+.hook {
+  margin: 0.85rem 0 0;
+  max-width: 52ch;
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+/* ---------- 1. Interactive 14-Card Trump Ladder ---------- */
+
+.ladderSection {
+  padding: 0 0 clamp(3rem, 6vw, 4.75rem);
+}
+
+.ladderHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.ladderPrompt {
+  margin: 0.4rem 0 0;
+  font-size: 0.98rem;
+  color: var(--text-soft);
+}
+
+.suitPicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.suitBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  min-height: 2.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(186, 224, 255, 0.2);
+  background: rgba(5, 22, 42, 0.72);
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 140ms var(--ease-out),
+    color 140ms var(--ease-out),
+    border-color 140ms var(--ease-out);
+}
+
+.suitBtn:hover {
+  border-color: var(--line-gold);
+  color: var(--text);
+}
+
+.suitBtnOn,
+.suitBtnOn:hover,
+.suitBtnOn:active {
+  background: linear-gradient(180deg, #ffeb94 0%, var(--gold) 55%, #ebb027 100%);
+  border-color: transparent;
+  color: var(--ink);
+}
+
+.suitRed {
+  color: #e2324c;
+  font-size: 1.05rem;
+}
+
+.suitDark {
+  color: currentColor;
+  font-size: 1.05rem;
+}
+
+.suitBtnOn .suitRed {
+  color: var(--red);
+}
+
+.ladderGrid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 0.45rem;
+  align-items: end;
+  padding: 2.2rem 1rem 1.25rem;
+  border-radius: 22px;
+  background:
+    radial-gradient(80% 90% at 50% 45%, rgba(24, 100, 163, 0.42), rgba(7, 41, 77, 0.85)),
+    #072546;
+  border: 1px solid var(--line-gold);
+  box-shadow: 0 18px 40px rgba(2, 10, 22, 0.48);
+}
+
+.ladderSlot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ladderPlain .ladderCard {
+  opacity: 0.78;
+}
+
+.ladderPoint .ladderCard {
+  transform: translateY(-0.55rem);
+  filter: drop-shadow(0 8px 14px rgba(2, 10, 22, 0.55));
+}
+
+.ladderWrong5 .ladderCard {
+  filter: drop-shadow(0 0 10px rgba(255, 212, 71, 0.55))
+    drop-shadow(0 8px 14px rgba(2, 10, 22, 0.55));
+}
+
+.ladderCard {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 200ms var(--ease-out);
+}
+
+.rankEdge,
+.fiveTag,
+.wrongFiveTag {
+  position: absolute;
+  top: -1.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.rankEdge {
+  color: var(--text-muted);
+}
+
+.fiveTag {
+  color: var(--gold-soft);
+}
+
+.wrongFiveTag {
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.pointBadge {
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.pointFive {
+  color: var(--gold);
+}
+
+.pointOne {
+  color: var(--text);
+}
+
+.pointZero {
+  color: rgba(152, 181, 209, 0.45);
+}
+
+.wrongFiveCallout {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+}
+
+.wrongFiveText {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 1.02rem;
+  color: var(--gold-soft);
+  font-weight: 700;
+}
+
+.totalLine {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+@media (max-width: 1020px) {
+  .ladderGrid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 2.2rem 0.5rem;
+    padding-top: 2.3rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .ladderGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.45rem 0.55rem;
+  }
+  .ladderPoint .ladderCard {
+    transform: none;
+  }
+  .ivorySheet {
+    padding-top: 3.35rem;
+  }
+}
+
+/* ---------- 2. One Hand in Four Steps (Ivory Sheet) ---------- */
+
+.stepsSection {
+  padding: 0 0 clamp(3rem, 6vw, 4.75rem);
+}
+
+.ivorySheet {
+  position: relative;
+  border-radius: 22px;
+  padding: clamp(2.4rem, 5vw, 3.5rem) clamp(1.35rem, 5vw, 3.5rem);
+  background: linear-gradient(180deg, var(--paper-hi) 0%, var(--paper) 65%, #eee6d4 100%);
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 0 1px rgba(130, 108, 72, 0.24),
+    inset 0 0 0 8px rgba(255, 252, 245, 0.55),
+    0 22px 50px rgba(2, 10, 22, 0.5);
+}
+
+.cornerTop,
+.cornerBottom {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 0.92;
+  color: var(--red);
+  opacity: 0.8;
+  user-select: none;
+}
+
+.cornerTop {
+  top: 0.95rem;
+  left: 1.05rem;
+}
+
+.cornerBottom {
+  bottom: 0.95rem;
+  right: 1.05rem;
+  transform: rotate(180deg);
+}
+
+.ivoryHeading {
+  margin: 0;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.stepList {
+  margin: 1.85rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.85rem 2.75rem;
+}
+
+.stepItem {
+  display: grid;
+  grid-template-columns: 2.35rem minmax(0, 1fr);
+  gap: 0.95rem;
+  align-items: start;
+}
+
+.stepNum {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper-hi);
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: 1.12rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepTitle {
+  margin: 0.1rem 0 0;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 400;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+.stepBody {
+  margin: 0.45rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 780px) {
+  .stepList {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* ---------- 3. Interactive 1-Trick Practice ---------- */
+
+.quizSection {
+  padding: 0 0 clamp(3rem, 6vw, 4.75rem);
+}
+
+.quizLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem 3rem;
+  align-items: center;
+}
+
+.trumpChip {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: #f5efe2;
+  color: var(--red);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.quizLead {
+  margin: 0.75rem 0 0;
+  max-width: 46ch;
+  font-size: 1.05rem;
+  color: var(--text-soft);
+}
+
+.quizPrompt {
+  margin: 1.25rem 0 0;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.quizFeedback {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: 16px;
+  background: rgba(7, 36, 68, 0.85);
+  border: 1px solid var(--line-gold);
+}
+
+.quizRight {
+  margin: 0;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: 1.22rem;
+  color: #4ade80;
+}
+
+.quizWrong {
+  margin: 0;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: 1.22rem;
+  color: var(--gold);
+}
+
+.quizExplain {
+  margin: 0.5rem 0 0;
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: var(--text-soft);
+}
+
+.quizReset {
+  margin-top: 0.9rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(186, 224, 255, 0.25);
+  background: transparent;
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quizReset:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.quizTableWrap {
+  display: flex;
+  justify-content: center;
+}
+
+.quizRail {
+  width: 100%;
+  max-width: 28rem;
+  aspect-ratio: 1.38 / 1;
+  border-radius: 999px;
+  padding: 12px;
+  background: linear-gradient(180deg, var(--rail-hi) 0%, #082344 55%, var(--rail-lo) 100%);
+  box-shadow:
+    0 0 0 1px rgba(186, 224, 255, 0.16),
+    0 22px 44px rgba(2, 10, 22, 0.55);
+}
+
+.quizFelt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  background: radial-gradient(
+    75% 75% at 50% 44%,
+    var(--felt-hi) 0%,
+    var(--felt) 52%,
+    var(--felt-deep) 100%
+  );
+  box-shadow: inset 0 0 46px rgba(2, 12, 26, 0.72);
+}
+
+.quizCloth {
+  position: absolute;
+  inset: 0;
+  background: url("/home/cloth.png") center / 300px repeat;
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+}
+
+.quizCenterHeart {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.85rem;
+  color: rgba(235, 56, 78, 0.75);
+  pointer-events: none;
+}
+
+.quizCardBtn {
+  position: absolute;
+  z-index: 5;
+  width: clamp(3.8rem, 9.5vw, 4.7rem);
+  aspect-ratio: 84 / 116;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 14px rgba(2, 10, 22, 0.58));
+  transition:
+    transform 180ms var(--ease-out),
+    filter 180ms var(--ease-out),
+    opacity 180ms var(--ease-out);
+}
+
+.quizCardBtn:hover {
+  z-index: 10;
+  filter: drop-shadow(0 0 12px rgba(255, 212, 71, 0.5))
+    drop-shadow(0 14px 20px rgba(2, 10, 22, 0.65));
+}
+
+.quizCardSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.quizPos_north {
+  left: 50%;
+  top: 8%;
+  transform: translateX(-50%) rotate(-5deg);
+}
+
+.quizPos_south {
+  left: 50%;
+  bottom: 8%;
+  transform: translateX(-50%) rotate(5deg);
+}
+
+.quizPos_west {
+  left: 16%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-10deg);
+}
+
+.quizPos_east {
+  right: 16%;
+  top: 50%;
+  transform: translateY(-50%) rotate(9deg);
+}
+
+.quizWinner {
+  z-index: 12;
+  filter: drop-shadow(0 0 16px rgba(74, 222, 128, 0.85))
+    drop-shadow(0 14px 20px rgba(2, 10, 22, 0.65));
+}
+
+.quizMiss {
+  opacity: 0.62;
+}
+
+@media (max-width: 860px) {
+  .quizLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 4. Finnish vs. Louisiana ---------- */
+
+.variantsSection {
+  padding: 0 0 clamp(3rem, 6vw, 4.75rem);
+}
+
+.variantGrid {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.variantCard {
+  padding: 1.75rem clamp(1.35rem, 3vw, 2rem);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #092446 0%, #061a34 100%);
+  border: 1px solid var(--line);
+}
+
+.variantTag {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--gold-soft);
+}
+
+.variantTitle {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.variantList {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.variantList li {
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+
+@media (max-width: 720px) {
+  .variantGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 5. Closing CTA ---------- */
+
+.ctaSection {
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.125rem, 4vw, 2.75rem) clamp(3.5rem, 6vw, 5rem);
+  background: linear-gradient(180deg, transparent 0%, #031020 100%);
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.ctaInner {
+  max-width: 38rem;
+  margin: 0 auto;
+}
+
+.ctaHeading {
+  margin: 0;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: clamp(1.65rem, 3.4vw, 2.3rem);
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.ctaBody {
+  margin: 0.7rem auto 0;
+  max-width: 44ch;
+  color: var(--text-soft);
+}

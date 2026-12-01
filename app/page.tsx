@@ -1,54 +1,45 @@
-import { getHomeData } from "@/lib/data/home";
-import { HomePageProps } from "@/lib/types/home";
-import HeroSection from "@/components/home/hero-section";
-import StoreLinks from "@/components/home/store-links";
-import ScreenshotSlider from "@/components/home/screenshot-slider";
-import FeaturesSection from "@/components/home/features-section";
-import Link from "next/link";
+import type { Metadata } from "next";
+import { HomeLanding } from "@/components/home/HomeLanding";
+import { COPY } from "@/components/home/copy";
 
-export default async function HomePage() {
-  let data: HomePageProps["data"] | null = null;
+export const dynamic = "force-static";
 
-  try {
-    // Fetch data and ensure it's typed correctly (or cast)
-    const fetchedData = await getHomeData();
-    // Basic validation - could be more robust
-    if (!fetchedData || !fetchedData.home) {
-      throw new Error("Invalid data structure returned from DatoCMS");
-    }
-    data = fetchedData as HomePageProps["data"]; // Cast to the correct type
-  } catch (error) {
-    console.error("Error in HomePage:", error);
-    // Render error state without data
-    return (
-      <div className="flex flex-col items-center justify-center flex-grow p-4">
-        <h1 className="text-2xl font-bold mb-4">Something went wrong</h1>
-        <p className="text-center mb-4">
-          We&apos;re having trouble loading the homepage. Please try again
-          later.
-        </p>
-        <Link
-          href="/"
-          className="px-4 py-2 bg-white/10 rounded hover:bg-white/20 transition-colors"
-        >
-          Retry
-        </Link>
-      </div>
-    );
-  }
+const c = COPY.en;
+const baseUrl =
+  process.env.VERCEL_ENV === "production"
+    ? "https://www.pidro.online"
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000";
 
-  // Render the page with fetched data
-  return (
-    <>
-      <HeroSection />
-      <StoreLinks
-        appStoreUrl={data.home.appStoreUrl}
-        macStoreUrl={data.home.macStoreUrl}
-        playStoreUrl={data.home.playStoreUrl}
-      />
-      <ScreenshotSlider screenshots={data.home.screenshots} />
-      <FeaturesSection />
-      {/* TODO: Integrate Head metadata management (from home-page-client) */}
-    </>
-  );
+export const metadata: Metadata = {
+  metadataBase: new URL(baseUrl),
+  title: c.meta.title,
+  description: c.meta.description,
+  alternates: {
+    canonical: "/",
+    languages: {
+      en: "/",
+      sv: "/sv",
+    },
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Pidro",
+    url: "/",
+    title: c.meta.title,
+    description: c.meta.description,
+    locale: c.locale,
+    images: [{ url: "/home/og-en.jpg", width: 1200, height: 630, alt: c.meta.title }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: c.meta.title,
+    description: c.meta.description,
+    images: [{ url: "/home/og-en.jpg", width: 1200, height: 630, alt: c.meta.title }],
+  },
+};
+
+export default function HomePage() {
+  return <HomeLanding lang="en" />;
 }

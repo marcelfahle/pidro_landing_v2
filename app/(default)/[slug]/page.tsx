@@ -48,9 +48,11 @@ async function getPageData(slug: string) {
 export async function generateStaticParams() {
   const data: any = await request({ query: `{ allPages { slug } }` });
 
-  return data.allPages.map((page: { slug: string }) => ({
-    slug: page.slug,
-  }));
+  return data.allPages
+    .filter((page: { slug: string }) => page.slug !== "how-to-play-pidro")
+    .map((page: { slug: string }) => ({
+      slug: page.slug,
+    }));
 }
 
 // --- Metadata Generation ---

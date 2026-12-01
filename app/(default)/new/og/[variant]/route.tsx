@@ -18,16 +18,12 @@ export function generateStaticParams() {
   return LANGS.flatMap((lang) => PHASES.map((phase) => ({ variant: `${lang}-${phase}` })));
 }
 
-// Google serves TrueType to old browsers; Satori needs TrueType.
-async function breeSerif(text: string) {
+// Read the bundled Bree Serif TrueType font locally so static builds never flake on network/UA changes.
+async function breeSerif() {
   try {
-    const css = await (
-      await fetch(`https://fonts.googleapis.com/css2?family=Bree+Serif&text=${encodeURIComponent(text)}`, {
-        headers: { "User-Agent": "Mozilla/4.0" },
-      })
-    ).text();
-    const url = css.match(/src: url\((.+?)\) format\('truetype'\)/)?.[1];
-    return url ? await (await fetch(url)).arrayBuffer() : null;
+    return await readFile(
+      join(process.cwd(), "app/(default)/new/og/[variant]/BreeSerif-Regular.ttf"),
+    );
   } catch {
     return null;
   }
@@ -46,7 +42,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ variant
   const [shot, logo, font] = await Promise.all([
     readFile(join(process.cwd(), SCREENSHOT_PATHS[lang])),
     readFile(join(process.cwd(), "public/logo-v3.png")),
-    breeSerif(`${title}`),
+    breeSerif(),
   ]);
   const size = pngSize(shot);
   const wide = size.width > size.height;
