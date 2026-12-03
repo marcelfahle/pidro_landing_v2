@@ -28,6 +28,10 @@ const nextConfig = {
     return [
       { source: "/privacy", destination: "/privacy-policy", permanent: true },
       { source: "/terms", destination: "/terms-of-use", permanent: true },
+      // Switch day: beta links (mails, shares) reach the store apps through /get.
+      // Temporary, so a rollback of the server switch can drop it without stale caches.
+      { source: "/beta", destination: "/get", permanent: false },
+      { source: "/beta/:path*", destination: "/get", permanent: false },
     ];
   },
   async rewrites() {
