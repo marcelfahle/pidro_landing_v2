@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
       </h1>
       <div className={PROSE}>
         <p>
-          <em>Last updated 22 November 2026.</em>
+          <em>Last updated 6 December 2026.</em>
         </p>
         <p>
           This policy covers the <strong>Pidro</strong> and{" "}
@@ -116,8 +116,9 @@ export default function PrivacyPolicyPage() {
           <li>
             Faces and preset words you send at the table, and typed messages
             for registered players aged 18 and over, are shown to the players
-            at that table and are <strong>not stored</strong>. They disappear
-            when the game ends.
+            at that table. We <strong>keep them for 30 days</strong> so we can
+            look into reports and disputes between players. Only Pidro staff
+            can read them, and deleting your account deletes them.
           </li>
           <li>
             If someone <strong>reports</strong> a player, we store the report:
@@ -328,8 +329,12 @@ export default function PrivacyPolicyPage() {
             that haven&apos;t played for 30 days are deleted automatically.
           </li>
           <li>
-            <strong>Full game records</strong> and{" "}
-            <strong>game reports</strong>: 30 days after the game.
+            <strong>Table talk</strong>: 30 days.
+          </li>
+          <li>
+            <strong>Game records</strong>: the moves of every game, kept under
+            an account number only, so results and history stay complete.
+            Full table states and game reports: 30 days after the game.
           </li>
           <li>
             <strong>Server logs</strong>: 3 days at Logflare; on our server
@@ -357,7 +362,7 @@ export default function PrivacyPolicyPage() {
         </p>
         <p>
           We delete your player name, email, sign-in, photo, bio, progress,
-          badges, friends, blocks, leagues and push tokens. If you used Apple
+          badges, friends, blocks, leagues, push tokens and table talk. If you used Apple
           sign-in, we tell Apple to disconnect Pidro.
         </p>
         <p>
@@ -365,8 +370,9 @@ export default function PrivacyPolicyPage() {
           results and statistics of games you played with others (so their
           history stays complete), connection statistics, ad and purchase
           records, and feedback you sent (we remove your email from it). They
-          keep only an account number that no longer belongs to anyone. Full
-          game records are deleted after 30 days as usual, and the backups
+          keep only an account number that no longer belongs to anyone. The
+          moves of your games stay the same way; full table states go after
+          30 days as usual, and the backups
           roll over within 30 days. To have your data removed from PostHog or
           RevenueCat as well, email us.
         </p>
@@ -429,7 +435,8 @@ export default function PrivacyPolicyPage() {
           köp, för att spelet ska fungera. Vi säljer aldrig dina uppgifter.
           Reklam visas bara om du själv väljer att titta, bara för spelare
           över 18 utan Premium, och den är aldrig personanpassad.
-          Chattmeddelanden sparas inte. Vår server finns i Helsingfors. Du
+          Chattmeddelanden sparas i 30 dagar så att vi kan utreda
+          anmälningar, och bara vi kan läsa dem. Vår server finns i Helsingfors. Du
           raderar ditt konto under <strong>Profil → Radera konto</strong>.
           Frågor:{" "}
           <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.
