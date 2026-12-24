@@ -28,7 +28,7 @@ export default function TermsOfUsePage() {
       </h1>
       <div className={PROSE}>
         <p>
-          <em>Last updated 22 November 2026.</em>
+          <em>Last updated 24 December 2026.</em>
         </p>
         <p>
           We are <strong>Oneapps Ab Oy</strong>, a company governed by Finnish
@@ -236,9 +236,11 @@ export default function TermsOfUsePage() {
         </p>
         <p>
           You can block any player, and report a player from their profile at
-          the table. We review reports. Typed messages are not stored, except
-          the reported player&apos;s recent messages, which are attached to a
-          report so that we can review it.
+          the table. We review reports. Table talk is kept for 30 days so that
+          we can look into reports and disputes between players, and is then
+          deleted. A report includes the reported player&apos;s recent
+          messages at that table. Our{" "}
+          <Link href="/privacy-policy">Privacy Policy</Link> has the details.
         </p>
         <h3>3.5 Enforcement</h3>
         <p>
