@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { PageTop } from "@/components/PageTop";
 import type { Lang } from "@/components/home/config";
 import { StoreButtons } from "@/components/home/StoreButtons";
 import { COPY as LAUNCH_COPY } from "@/app/(launch)/new/copy";
 import { formatDate, getPosts, NEWS_HREF, postHref, teaser, type Post } from "@/lib/news";
 import { pageMeta } from "@/lib/meta";
+import { at, crumbs, graph, MARCEL, ORG } from "@/lib/schema";
 import { NEWS_COPY } from "./copy";
 import { PostBody } from "./PostBody";
 import { ShareButton } from "./ShareButton";
@@ -46,11 +48,35 @@ export const newsMeta = (lang: Lang) =>
 // /news and /nyheter: the newest post first and large, then the rest, then /new.
 export async function NewsList({ lang }: { lang: Lang }) {
   const c = NEWS_COPY[lang];
-  const [lead, ...rest] = await getPosts(lang);
+  const posts = await getPosts(lang);
+  const [lead, ...rest] = posts;
   const launch = LAUNCH_COPY[lang];
+  const url = at(NEWS_HREF[lang]);
 
   return (
     <div lang={lang} data-page="" className={site.page}>
+      <JsonLd
+        data={graph(
+          {
+            "@type": "Blog",
+            "@id": `${url}#blog`,
+            url,
+            name: c.title,
+            description: c.meta.description,
+            inLanguage: lang,
+            author: MARCEL,
+            publisher: ORG,
+            blogPost: posts.map(({ post, version }) => ({
+              "@type": "BlogPosting",
+              "@id": `${at(postHref(lang, version.slug))}#post`,
+              url: at(postHref(lang, version.slug)),
+              headline: version.title,
+              datePublished: post.published_at,
+            })),
+          },
+          crumbs(lang, [[c.title, NEWS_HREF[lang]]]),
+        )}
+      />
       <PageTop lang={lang} twin={NEWS_HREF[other(lang)]} title={c.title} line={c.line} />
       <div className={`${site.wrap} ${styles.list}`}>
         {lead && (
@@ -147,9 +173,33 @@ export async function PostPage({ lang, slug }: { lang: Lang; slug: string }) {
   if (!found) notFound();
   const { post, version, others } = found;
   const c = NEWS_COPY[lang];
+  const url = at(postHref(lang, slug));
 
   return (
     <div lang={lang} data-page="" className={site.page}>
+      <JsonLd
+        data={graph(
+          {
+            "@type": "BlogPosting",
+            "@id": `${url}#post`,
+            url,
+            mainEntityOfPage: url,
+            headline: version.title,
+            description: teaser(version.body),
+            datePublished: post.published_at,
+            dateModified: post.updated_at,
+            inLanguage: lang,
+            image: [...(post.image ? [post.image.url] : []), at(`/og/post-${post.id}-${lang}`)],
+            author: MARCEL,
+            publisher: ORG,
+            isPartOf: { "@id": `${at(NEWS_HREF[lang])}#blog` },
+          },
+          crumbs(lang, [
+            [c.title, NEWS_HREF[lang]],
+            [version.title, postHref(lang, slug)],
+          ]),
+        )}
+      />
       <PageTop
         lang={lang}
         twin={twinOf(lang, post) ?? NEWS_HREF[other(lang)]}

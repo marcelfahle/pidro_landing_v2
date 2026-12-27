@@ -18,7 +18,7 @@ export const metadata = pageMeta({
 
 export default function DeleteAccountPage() {
   return (
-    <TextPage title="Delete your Pidro account">
+    <TextPage path="/delete-account" title="Delete your Pidro account">
       <div className={text.prose}>
         <p>
           This page explains how to delete your account in <strong>Pidro</strong>{" "}

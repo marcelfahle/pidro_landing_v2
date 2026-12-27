@@ -20,7 +20,7 @@ const CONTACT = "marcel@pidro.online";
 
 export default function TermsOfUsePage() {
   return (
-    <TextPage title="Terms of Use">
+    <TextPage path="/terms-of-use" title="Terms of Use">
       <div className={text.prose}>
         <p>
           <em>Last updated 27 December 2026.</em>

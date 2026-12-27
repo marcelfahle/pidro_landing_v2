@@ -22,7 +22,7 @@ const CONTACT = "marcel@pidro.online";
 
 export default function PrivacyPolicyPage() {
   return (
-    <TextPage title="Privacy Policy">
+    <TextPage path="/privacy-policy" title="Privacy Policy">
       <div className={text.prose}>
         <p>
           <em>Last updated 27 December 2026.</em>
