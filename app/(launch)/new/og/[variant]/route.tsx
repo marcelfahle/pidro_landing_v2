@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 /* eslint-disable @next/next/no-img-element -- Satori draws plain <img> */
 import { ImageResponse } from "next/og";
+import { toPalettePng } from "@/lib/png8";
 import { COPY, LANGS, type Lang, type Phase } from "../../copy";
 import { SCREENSHOT_PATHS } from "../../config";
 
@@ -54,7 +55,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ variant
   const shotW = wide ? 820 : 300;
   const shotH = Math.round((shotW * size.height) / size.width);
 
-  return new ImageResponse(
+  const res = new ImageResponse(
     (
       <div
         style={{
@@ -117,4 +118,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ variant
       fonts: font ? [{ name: "Bree", data: font, weight: 400, style: "normal" }] : [],
     },
   );
+  const png = toPalettePng(Buffer.from(await res.arrayBuffer()));
+  return new Response(png, { headers: { "Content-Type": "image/png" } });
 }

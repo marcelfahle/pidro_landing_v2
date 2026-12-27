@@ -36,7 +36,7 @@ export function homeGraph(lang: Lang) {
       name: "Oneapps Ab Oy",
       url: at("/"),
       logo: { "@type": "ImageObject", url: at("/logo-v3.png"), width: 1000, height: 604 },
-      email: "marcel@pidro.online",
+      email: "support@pidro.online",
       address: {
         "@type": "PostalAddress",
         streetAddress: "Torparvägen 15",
@@ -47,7 +47,7 @@ export function homeGraph(lang: Lang) {
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",
-        email: "marcel@pidro.online",
+        email: "support@pidro.online",
         url: at(PAGES.contact[lang]),
         availableLanguage: ["English", "Swedish"],
       },
