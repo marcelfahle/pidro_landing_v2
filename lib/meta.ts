@@ -14,8 +14,6 @@ export const BASE = new URL(
 
 const LOCALE: Record<Lang, string> = { en: "en_US", sv: "sv_FI" };
 
-const HOME_IMAGE: Record<Lang, string> = { en: "/home/og-en.jpg", sv: "/home/og-sv.jpg" };
-
 export interface PageMeta {
   lang: Lang;
   // This page's path, and the same page in the other language, if there is one.
@@ -23,7 +21,8 @@ export interface PageMeta {
   twin?: string;
   title: string;
   description: string;
-  image?: string;
+  // The share picture, 1200x630: /og/<page>, or the home pages' and /new's own.
+  image: string;
   // Posts: when they were published and last changed.
   article?: { published: string; modified: string };
 }
@@ -33,7 +32,7 @@ export interface PageMeta {
 export function pageMeta({ lang, path, twin, title, description, image, article }: PageMeta): Metadata {
   const en = lang === "en" ? path : twin;
   const sv = lang === "sv" ? path : twin;
-  const images = [{ url: image ?? HOME_IMAGE[lang], width: 1200, height: 630, alt: title }];
+  const images = [{ url: image, width: 1200, height: 630, alt: title }];
   return {
     title,
     description,

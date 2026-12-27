@@ -11,6 +11,7 @@ import { pageMeta } from "@/lib/meta";
 export const metadata = pageMeta({
   lang: "en",
   path: "/privacy-policy",
+  image: "/og/privacy",
   title: "Privacy Policy | Pidro",
   description:
     "What the Pidro apps and pidro.online collect, why, who helps us run the game, how long we keep it, and how to delete your account.",

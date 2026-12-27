@@ -9,6 +9,7 @@ import { pageMeta } from "@/lib/meta";
 export const metadata = pageMeta({
   lang: "en",
   path: "/delete-account",
+  image: "/og/delete-account",
   title: "Delete your Pidro account",
   description:
     "How to delete your Pidro account in the app or by email, what is deleted, and what we keep, such as results of games played with others.",

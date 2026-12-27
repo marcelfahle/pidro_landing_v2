@@ -35,7 +35,13 @@ function PlayBand({ lang }: { lang: Lang }) {
 }
 
 export const newsMeta = (lang: Lang) =>
-  pageMeta({ lang, path: NEWS_HREF[lang], twin: NEWS_HREF[other(lang)], ...NEWS_COPY[lang].meta });
+  pageMeta({
+    lang,
+    path: NEWS_HREF[lang],
+    twin: NEWS_HREF[other(lang)],
+    image: `/og/news-${lang}`,
+    ...NEWS_COPY[lang].meta,
+  });
 
 // /news and /nyheter: the newest post first and large, then the rest, then /new.
 export async function NewsList({ lang }: { lang: Lang }) {
@@ -131,6 +137,7 @@ export async function postMeta(lang: Lang, slug: string) {
     twin: twinOf(lang, post),
     title: postTitle(lang, version.title),
     description: teaser(version.body),
+    image: `/og/post-${post.id}-${lang}`,
     article: { published: post.published_at, modified: post.updated_at },
   });
 }

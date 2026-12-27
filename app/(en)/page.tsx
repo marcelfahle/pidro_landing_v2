@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/meta";
 
 export const dynamic = "force-static";
 
-export const metadata = pageMeta({ lang: "en", path: "/", twin: "/sv", ...COPY.en.meta });
+export const metadata = pageMeta({ lang: "en", path: "/", twin: "/sv", image: "/home/og-en.jpg", ...COPY.en.meta });
 
 export default function HomePage() {
   return <HomeLanding lang="en" />;

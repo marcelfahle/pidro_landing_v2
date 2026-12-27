@@ -9,6 +9,7 @@ import { pageMeta } from "@/lib/meta";
 export const metadata = pageMeta({
   lang: "en",
   path: "/terms-of-use",
+  image: "/og/terms",
   title: "Terms of Use | Pidro",
   description:
     "The terms for playing Pidro by Oneapps Ab Oy: your license to play, conduct and table talk, purchases, and how Premium subscriptions renew.",

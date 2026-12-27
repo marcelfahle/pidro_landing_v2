@@ -13,6 +13,10 @@ const nextConfig = {
   experimental: {
     globalNotFound: true,
   },
+  // A new post's share picture is drawn on its first request (app/og/[page]).
+  outputFileTracingIncludes: {
+    "/og/[page]": ["./app/og/*"],
+  },
   async redirects() {
     // Old copies of the policies. The current ones are code pages
     // (app/(en)/privacy-policy, terms-of-use).
