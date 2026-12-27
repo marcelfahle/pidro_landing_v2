@@ -35,7 +35,6 @@ export const COPY = {
     nav: { label: "Main", home: "Pidro, home", learn: "Learn", rules: "Rules", play: "Play", other: "Svenska" },
     footer: {
       contact: "Contact",
-      news: "News",
       privacy: "Privacy",
       terms: "Terms",
       purchases: "In-app purchases",
@@ -127,7 +126,6 @@ export const COPY = {
     nav: { label: "Meny", home: "Pidro, startsidan", learn: "Lär dig", rules: "Regler", play: "Spela", other: "English" },
     footer: {
       contact: "Kontakt",
-      news: "Nyheter",
       privacy: "Integritet",
       terms: "Villkor",
       purchases: "Köp i appen",

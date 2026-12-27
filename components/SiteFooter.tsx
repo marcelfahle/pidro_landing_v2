@@ -7,7 +7,6 @@ export function SiteFooter({ lang }: { lang: Lang }) {
   const c = COPY[lang].footer;
   const links: Array<[string, string]> = [
     [lang === "sv" ? "/kontakt" : "/contact", c.contact],
-    ["/blog", c.news],
     ["/privacy-policy", c.privacy],
     ["/terms-of-use", c.terms],
     [`/in-app-purchases-ios-${lang}`, c.purchases],
