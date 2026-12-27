@@ -42,7 +42,7 @@ export function PhoneTable({ lang }: { lang: Lang }) {
               className={styles.handCard}
               style={
                 id === mine
-                  ? { left: "50%", top: "60%", width: "13.2%", zIndex: 9 }
+                  ? { left: "50%", top: "63.5%", width: "13.2%", zIndex: 9 }
                   : { left: `${50 + (i - (hand.length - 1) / 2) * 11.55}%`, top: "92.5%", width: "15.2%", zIndex: i + 1 }
               }
               disabled={mine !== null}

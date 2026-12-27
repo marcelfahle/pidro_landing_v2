@@ -63,8 +63,10 @@
 
 .logo {
   display: block;
-  width: 116px;
-  height: 70px;
+  width: clamp(148px, 26vw, 184px);
+  height: auto;
+  /* The picture has a little air on its left: line the logo up with the text. */
+  margin-left: -6px;
 }
 
 .nav {

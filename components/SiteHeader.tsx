@@ -12,7 +12,7 @@ export function SiteHeader({ lang, twin }: { lang: Lang; twin: string }) {
   return (
     <header lang={lang} className={`${styles.wrap} ${styles.header}`}>
       <Link href={HOME_HREF[lang]} aria-label={c.home}>
-        <Image src={logo} alt="Pidro" sizes="116px" loading="eager" fetchPriority="low" className={styles.logo} />
+        <Image src={logo} alt="Pidro" sizes="(max-width: 700px) 148px, 184px" loading="eager" fetchPriority="low" className={styles.logo} />
       </Link>
       <nav aria-label={c.label} className={styles.nav}>
         {LESSON_HREF && (
