@@ -13,8 +13,6 @@
     "autoprefixer": "10.5.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "embla-carousel-autoplay": "^8.6.0",
-    "embla-carousel-react": "^8.6.0",
     "eslint": "9.25.0",
     "eslint-config-next": "15.5.18",
     "graphql": "^16.14.0",

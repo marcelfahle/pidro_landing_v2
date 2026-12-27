@@ -1,159 +1,135 @@
 import Image from "next/image";
 import Link from "next/link";
-import { POINT_CARDS, type Lang } from "./config";
+import { SiteHeader } from "@/components/SiteHeader";
+import friendsEn from "@/public/home/shots/friends-table-en.png";
+import friendsSv from "@/public/home/shots/friends-table-sv.png";
+import lobbyEn from "@/public/home/shots/lobby-rules-en.png";
+import lobbySv from "@/public/home/shots/lobby-rules-sv.png";
+import { cardSrc, HOME_HREF, LESSON_HREF, RULES_HREF, type Lang } from "./config";
 import { COPY } from "./copy";
-import { bree, nunito } from "./fonts";
-import { ParlorHero } from "./ParlorHero";
-import { LiveTableStrip } from "./LiveTableStrip";
-import { GameReel } from "./GameReel";
+import { PhoneTable } from "./PhoneTable";
 import { StoreButtons } from "./StoreButtons";
+import { TrumpRow } from "./TrumpRow";
+import site from "../site.module.css";
 import styles from "./home.module.css";
+
+const SHOTS = {
+  en: { friends: friendsEn, lobby: lobbyEn },
+  sv: { friends: friendsSv, lobby: lobbySv },
+};
+
+// The three cards that lean out behind the phone.
+const FAN = [
+  ["hearts_14", styles.fan1],
+  ["hearts_5", styles.fan2],
+  ["diamonds_5", styles.fan3],
+];
 
 export function HomeLanding({ lang }: { lang: Lang }) {
   const c = COPY[lang];
-  const rulesHref = lang === "sv" ? "/regler" : "/how-to-play-pidro";
-  const contactHref = lang === "sv" ? "/kontakt" : "/contact";
+  const shots = SHOTS[lang];
 
   return (
-    <div
-      lang={lang}
-      data-home-page=""
-      className={`${styles.page} ${bree.variable} ${nunito.variable}`}
-    >
-      {/* ACT 1: Full-bleed curved blue-felt card table poster (no navbar bar) */}
-      <ParlorHero lang={lang} />
+    <div lang={lang} data-page="" className={site.page}>
+      <div className={site.cloth}>
+        <SiteHeader lang={lang} twin={HOME_HREF[lang === "sv" ? "en" : "sv"]} />
+        <section className={`${site.wrap} ${styles.hero}`}>
+          <div className={styles.pitch}>
+            <h1 className={styles.h1}>{c.hero.title}</h1>
+            <p className={styles.lead}>{c.hero.lead}</p>
+            <StoreButtons lang={lang} placement="hero" />
+          </div>
+          <div className={styles.phoneSpot}>
+            {FAN.map(([id, cls]) => (
+              <Image key={id} src={cardSrc(id)} alt="" width={336} height={466} unoptimized loading="eager" fetchPriority="low" className={`${styles.fan} ${cls}`} />
+            ))}
+            <PhoneTable lang={lang} />
+          </div>
+        </section>
+      </div>
 
-      {/* OPTIONAL LIVE MINI-TABLE: Renders null below 8 playing tables (preview via ?live=demo) */}
-      <LiveTableStrip lang={lang} />
+      {LESSON_HREF && (
+        <section className={`${site.wrap} ${styles.band} ${styles.split}`}>
+          <div>
+            <h2 className={site.h2}>{c.lesson.title}</h2>
+            <p className={`${site.text} ${styles.gap16}`}>{c.lesson.body}</p>
+            <Link href={LESSON_HREF} className={styles.bigLink}>
+              {c.lesson.link}
+            </Link>
+          </div>
+          <Link href={LESSON_HREF} aria-label={c.lesson.cardsLabel} className={styles.lessonCards}>
+            {["hearts_14", "back", "back", "back", "back", "back"].map((id, i) => (
+              <Image key={i} src={id === "back" ? "/home/cardback.png" : cardSrc(id)} alt="" width={336} height={466} unoptimized className={site.card} />
+            ))}
+          </Link>
+        </section>
+      )}
 
-      {/* ACT 2: Big game screenshot gallery */}
-      <GameReel lang={lang} />
-
-      {/* ACT 3: Folded Card-Box Almanac & Rules Leaflet (warm ivory paper + real SEO prose) */}
-      <section className={styles.almanacBand} aria-labelledby="almanac-heading">
-        <div className={styles.almanacWrap}>
-          <article className={styles.leaflet}>
-            <span className={styles.leafletIndexTop} aria-hidden="true">
-              <span>5</span>
-              <span>♥</span>
-            </span>
-            <span className={styles.leafletIndexBottom} aria-hidden="true">
-              <span>5</span>
-              <span>♥</span>
-            </span>
-
-            <header className={styles.leafletHead}>
-              <div className={styles.leafletHeadText}>
-                <h2 id="almanac-heading" className={styles.leafletTitle}>
-                  {c.almanac.title}
-                </h2>
-                <p className={styles.leafletSub}>{c.almanac.scoringNote}</p>
+      <section className={styles.dark}>
+        <div className={`${site.wrap} ${styles.friends}`}>
+          <div className={styles.friendsText}>
+            <h2 className={site.h2}>{c.friends.title}</h2>
+            <p className={`${site.text} ${styles.strong} ${styles.gap16}`}>{c.friends.body[0]}</p>
+            <p className={`${site.text} ${styles.strong}`}>{c.friends.body[1]}</p>
+          </div>
+          <div className={styles.twoPhones}>
+            <div className={styles.phone}>
+              <div className={styles.screen}>
+                <Image src={shots.friends} alt={c.friends.tableAlt} sizes="(max-width: 628px) 42vw, 264px" className={styles.plate} />
               </div>
-
-              <div className={styles.scoringRow} aria-label={c.almanac.scoringTitle}>
-                {POINT_CARDS.map((card) => {
-                  const meta = c.hero.cardLabels[card.id];
-                  const isFive = card.points === 5;
-                  return (
-                    <div
-                      key={card.id}
-                      className={`${styles.scoreCard} ${isFive ? styles.scoreCardFive : ""}`}
-                    >
-                      <Image
-                        src={card.src}
-                        alt={meta.name}
-                        width={76}
-                        height={105}
-                        unoptimized
-                        className={styles.scoreCardImg}
-                      />
-                      <span className={styles.scoreCardPts}>{meta.pts}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </header>
-
-            <div className={styles.almanacGrid}>
-              {c.almanac.items.map((item, i) => (
-                <div key={i} className={styles.almanacEntry}>
-                  <h3 className={styles.almanacQ}>{item.q}</h3>
-                  <p className={styles.almanacA}>{item.a}</p>
-                </div>
-              ))}
             </div>
+            <div className={`${styles.phone} ${styles.lower}`}>
+              <div className={styles.screen}>
+                <Image src={shots.lobby} alt={c.friends.lobbyAlt} sizes="(max-width: 628px) 42vw, 264px" className={styles.plate} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            <div className={styles.leafletFoot}>
-              <Link href={rulesHref} className={styles.rulesLink}>
-                <span>{c.almanac.rulesLink}</span>
-                <span aria-hidden="true">→</span>
+      <section className={`${site.wrap} ${styles.band}`}>
+        <h2 className={site.h2}>{c.about.title}</h2>
+        <p className={`${site.text} ${styles.measure}`}>{c.about.body}</p>
+        <TrumpRow lang={lang} label={c.about.trumps} />
+        <p className={`${site.text} ${styles.caption}`}>{c.about.trumps}</p>
+        <div className={`${styles.columns} ${styles.rules}`}>
+          {(
+            [
+              [c.about.finnish, RULES_HREF[lang]],
+              [c.about.louisiana, `${RULES_HREF[lang]}#louisiana`],
+            ] as const
+          ).map(([r, href]) => (
+            <div key={href}>
+              <h3 className={styles.h3}>{r.title}</h3>
+              <p className={`${site.text} ${styles.gap10}`}>{r.body}</p>
+              <Link href={href} className={styles.ruleLink}>
+                {r.link}
               </Link>
-              <span className={styles.leafletSignOff}>
-                <span aria-hidden="true">♠</span> {c.almanac.signOff}
-              </span>
             </div>
-          </article>
+          ))}
         </div>
       </section>
 
-      {/* ACT 4: Quiet Store Closing + Clean Footer */}
-      <section className={styles.closingBand} aria-label={c.closing.line}>
-        <div className={styles.closingInner}>
-          <p className={styles.closingLine}>{c.closing.line}</p>
-          <StoreButtons lang={lang} placement="closing" centered />
-          <p className={styles.closingHint}>{c.closing.updateHint}</p>
+      <section className={styles.grey}>
+        <div className={`${site.wrap} ${styles.band}`}>
+          <h2 className={`${site.h2} ${styles.faqTitle}`}>{c.faq.title}</h2>
+          <div className={`${styles.columns} ${styles.faq}`}>
+            {c.faq.items.map((item) => (
+              <div key={item.q}>
+                <h3 className={styles.q}>{item.q}</h3>
+                <p className={site.text}>{item.a}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <footer className={styles.footer}>
-        <div className={styles.footerInner}>
-          <div className={styles.footerTop}>
-            <p className={styles.footerSupport}>
-              {c.footer.supportPrompt}{" "}
-              <Link href={contactHref}>{c.footer.supportLink}</Link>
-            </p>
-            <ul className={styles.footerLinks}>
-              <li>
-                <Link href={rulesHref}>{c.footer.howToPlay}</Link>
-              </li>
-              <li>
-                <Link href="/blog">{c.footer.blog}</Link>
-              </li>
-              <li>
-                <Link href="/changelog">{c.footer.changelog}</Link>
-              </li>
-              <li>
-                <Link href="/login">{c.footer.signIn}</Link>
-              </li>
-              <li>
-                <Link href="/privacy-policy">{c.footer.privacy}</Link>
-              </li>
-              <li>
-                <Link href="/terms-of-use">{c.footer.terms}</Link>
-              </li>
-              <li>
-                <Link href="/delete-account">{c.footer.deleteAccount}</Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className={styles.footerBottom}>
-            <p className={styles.footerLegal}>
-              {c.footer.copyright} © 2016–{new Date().getFullYear()}
-            </p>
-            <p className={styles.footerIap}>
-              {c.footer.iapLabel}:{" "}
-              <Link href="/in-app-purchases-ios-en">iOS (en)</Link>
-              <span aria-hidden="true"> · </span>
-              <Link href="/in-app-purchases-ios-sv">iOS (sv)</Link>
-              <span aria-hidden="true"> · </span>
-              <Link href="/in-app-purchases-android-en">Android (en)</Link>
-              <span aria-hidden="true"> · </span>
-              <Link href="/in-app-purchases-android-sv">Android (sv)</Link>
-            </p>
-          </div>
+      <section className={site.cloth}>
+        <div className={`${site.wrap} ${styles.closing}`}>
+          <h2 className={`${site.h2} ${styles.flush}`}>{c.closing}</h2>
+          <StoreButtons lang={lang} placement="closing" />
         </div>
-      </footer>
+      </section>
     </div>
   );
 }

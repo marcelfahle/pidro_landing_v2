@@ -21,26 +21,15 @@ body {
 }
 */
 
-/* Custom utility for the header logo background */
-@layer utilities {
-  .header-logo-bg {
-    @apply bg-[url('/logo-full.png')] bg-no-repeat bg-center bg-[length:200%_auto];
-    /* Apply responsive background-size using standard CSS within @media */
-    @media (min-width: 400px) {
-      background-size: 160% auto; /* Replaced @apply */
-    }
-    @media (min-width: 500px) {
-      background-size: 120% auto; /* Replaced @apply */
-    }
-    @media (min-width: 640px) {
-      background-size: cover; /* Replaced @apply */
-    }
-    /* Text indent utility */
-    text-indent: -9999em;
-  }
-  .text-indent-\[-9999em\] {
-    text-indent: -9999em;
-  }
+/* The older pages keep yellow links on the felt. The new pages ([data-page]),
+   the header and the footer style their own. */
+main:not(:has([data-page])) a {
+  color: #ffe230;
+  text-decoration: none;
+}
+
+main:not(:has([data-page])) a:hover {
+  color: #fde047;
 }
 
 /* Keep dark mode variable definitions if you plan to use them elsewhere */

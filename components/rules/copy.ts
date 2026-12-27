@@ -1,4 +1,3 @@
-import type { CardSuit } from "@/app/api/live-tables/route";
 import type { Lang } from "@/components/home/config";
 
 export interface RulesCopy {
@@ -6,21 +5,11 @@ export interface RulesCopy {
     title: string;
     description: string;
   };
-  backHome: string;
-  contact: string;
   title: string;
   hook: string;
   ladder: {
     heading: string;
-    prompt: string;
-    suits: Record<CardSuit, string>;
-    wrongFiveNote: (trumpName: string, wrongSuitName: string) => string;
-    highest: string;
-    lowest: string;
-    rightFive: string;
-    wrongFive: string;
-    ptsOne: string;
-    ptsFive: string;
+    wrongFiveNote: string;
     totalLine: string;
   };
   steps: {
@@ -30,7 +19,6 @@ export interface RulesCopy {
   quiz: {
     heading: string;
     lead: string;
-    trumpBadge: string;
     prompt: string;
     correctTitle: string;
     wrongTitle: string;
@@ -64,27 +52,12 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
       description:
         "Learn Pidro fast with the 14-card trump ladder, the Wrong 5 rule, scoring to 62, and the difference between Finnish Pidro and Louisiana Pidro.",
     },
-    backHome: "Back to Pidro",
-    contact: "Contact",
     title: "How to play Pidro",
     hook: "Four players, two against two. Once trumps are named, only one suit counts, plus the other five of the same color.",
     ladder: {
       heading: "The 14 trumps, from highest to lowest",
-      prompt: "Pick a trump suit to see which 5 joins it:",
-      suits: {
-        hearts: "Hearts",
-        diamonds: "Diamonds",
-        spades: "Spades",
-        clubs: "Clubs",
-      },
-      wrongFiveNote: (trump, wrong) =>
-        `When ${trump} are trump, the 5 of ${wrong} becomes a trump too. It sits right below the 5 of ${trump}, and both fives count 5 points each.`,
-      highest: "Highest",
-      lowest: "Lowest",
-      rightFive: "Right 5",
-      wrongFive: "Wrong 5",
-      ptsOne: "1 pt",
-      ptsFive: "5 pts",
+      wrongFiveNote:
+        "When hearts are trump, the 5 of diamonds becomes a trump too. It sits right below the 5 of hearts, and both fives count 5 points each.",
       totalLine: "6 scoring cards = 14 points in every hand (A + J + 10 + 5 + 5 + 2).",
     },
     steps: {
@@ -115,7 +88,6 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
     quiz: {
       heading: "Try one trick",
       lead: "Hearts are trump. Four cards hit the table. Tap the card that wins this trick.",
-      trumpBadge: "Trump: ♥ Hearts",
       prompt: "Which card wins the trick?",
       correctTitle: "Spot on. Jack of Hearts wins.",
       wrongTitle: "Close! Jack of Hearts wins this trick.",
@@ -158,27 +130,12 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
       description:
         "Lär dig Pidro snabbt: de 14 trumfkorten i ordning, fel femma, poängräkning till 62 och skillnaden mellan finländska regler och Louisianaregler.",
     },
-    backHome: "Tillbaka till Pidro",
-    contact: "Kontakt",
     title: "Så spelar du Pidro",
     hook: "Fyra spelare, två mot två. När sorten är vald räknas bara den, plus den andra femman i samma färg.",
     ladder: {
       heading: "De 14 trumfkorten, från högst till lägst",
-      prompt: "Välj sort för att se vilken femma som följer med:",
-      suits: {
-        hearts: "Hjärter",
-        diamonds: "Ruter",
-        spades: "Spader",
-        clubs: "Klöver",
-      },
-      wrongFiveNote: (trump, wrong) =>
-        `När ${trump} är sort blir ${wrong} fem också en trumf. Den ligger precis under ${trump} fem, och båda femmorna ger 5 poäng var.`,
-      highest: "Högst",
-      lowest: "Lägst",
-      rightFive: "Rätt 5",
-      wrongFive: "Fel 5",
-      ptsOne: "1 p",
-      ptsFive: "5 p",
+      wrongFiveNote:
+        "När hjärter är sort blir ruter fem också en trumf. Den ligger precis under hjärter fem, och båda femmorna ger 5 poäng var.",
       totalLine: "6 poängkort = 14 poäng i varje giv (E + Kn + 10 + 5 + 5 + 2).",
     },
     steps: {
@@ -209,7 +166,6 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
     quiz: {
       heading: "Testa ett stick",
       lead: "Hjärter är sort. Fyra kort ligger på bordet. Tryck på kortet som vinner sticket.",
-      trumpBadge: "Sort: ♥ Hjärter",
       prompt: "Vilket kort tar hem sticket?",
       correctTitle: "Helt rätt. Hjärter knekt vinner.",
       wrongTitle: "Nära! Hjärter knekt tar hem sticket.",

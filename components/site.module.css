@@ -1,0 +1,212 @@
+/* The site's frame: header, footer, the blue cloth, and what the home and rules pages share. */
+
+.page {
+  font-family: var(--font-nunito), system-ui, sans-serif;
+  color: #08243d;
+  background: #fff;
+  overflow-x: clip;
+}
+
+:global(body):has(.page) {
+  background: #fff;
+}
+
+:global(main):has(.page) {
+  max-width: none;
+  padding: 0;
+}
+
+.page a {
+  color: #0d5087;
+  text-decoration: underline;
+}
+
+.page a:hover {
+  color: #07264c;
+}
+
+.cloth {
+  color: #fff;
+  background: #0d5087 url("/home/cloth.webp") center / cover;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+.cloth :focus-visible,
+.page :focus-visible,
+.footer :focus-visible {
+  outline: 3px solid #f1d078;
+  outline-offset: 3px;
+}
+
+/* Header */
+
+.header {
+  padding-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 32px;
+  font-family: var(--font-nunito), system-ui, sans-serif;
+}
+
+.headerBand {
+  padding-bottom: 16px;
+}
+
+.logo {
+  display: block;
+  width: 116px;
+  height: 70px;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+}
+
+.nav .navLink,
+.nav .navLink:hover {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+/* Footer */
+
+.footer {
+  background: #07264c;
+  font-family: var(--font-nunito), system-ui, sans-serif;
+}
+
+.footerWrap {
+  padding-top: 24px;
+  padding-bottom: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+  align-items: center;
+}
+
+.footer .footLink,
+.footer .footLink:hover {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.owner {
+  margin-left: auto;
+  color: #fff;
+  font-size: 16px;
+}
+
+/* Type */
+
+.h2 {
+  margin-bottom: 14px;
+  font-family: var(--font-bree), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(34px, 3.6vw, 44px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.text {
+  font-size: 19px;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+/* Store badges, then the browser link */
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.badge {
+  display: block;
+  border-radius: 8px;
+}
+
+.badge img {
+  display: block;
+  height: clamp(48px, 5vw, 60px);
+  width: auto;
+}
+
+:global(html.android) .googlePlay {
+  order: -1;
+}
+
+.cloth .browser,
+.page .browser {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.cloth .browser,
+.cloth .browser:hover {
+  color: #fff;
+}
+
+/* The fourteen trumps */
+
+.trumps {
+  margin-top: 40px;
+  overflow-x: auto;
+}
+
+.trumpRow {
+  min-width: 860px;
+  margin: 0;
+  padding: 4px 4px 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.trumpRow li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.card {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(8, 36, 61, 0.35);
+}
+
+.points {
+  min-height: 26px;
+  font-family: var(--font-bree), Georgia, serif;
+  font-size: 26px;
+  line-height: 1;
+  color: #c3172f;
+}

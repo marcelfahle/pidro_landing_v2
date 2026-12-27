@@ -38,86 +38,9 @@
   padding-right: 0 !important;
 }
 
-.topRow {
-  max-width: 52rem;
-  margin: 0 auto;
-  padding: 1.25rem clamp(1.125rem, 4vw, 2rem);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.page .backLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--text-soft);
-  font-weight: 700;
-  font-size: 0.96rem;
-  text-decoration: none;
-}
-
-.page .backLink:hover {
-  color: var(--gold);
-}
-
-.topRight {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.page .topLink {
-  color: var(--text-soft);
-  font-weight: 700;
-  font-size: 0.94rem;
-  text-decoration: none;
-}
-
-.page .topLink:hover {
-  color: var(--gold);
-}
-
-.langSwitch {
-  display: inline-flex;
-  padding: 2px;
-  border-radius: 999px;
-  background: rgba(4, 18, 36, 0.65);
-  box-shadow: inset 0 0 0 1px rgba(186, 224, 255, 0.18);
-}
-
-.langOn,
-.langOff {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2.15rem;
-  min-height: 1.85rem;
-  padding: 0 0.55rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 800;
-  text-decoration: none !important;
-}
-
-.page .langOff {
-  color: var(--text-muted);
-}
-
-.page .langOff:hover {
-  color: var(--text);
-}
-
-.page .langOn,
-.page .langOn:hover {
-  color: var(--ink) !important;
-  background: linear-gradient(180deg, #ffeb94 0%, var(--gold) 55%, #ebb027 100%);
-}
-
 .cardWrap {
   max-width: 44rem;
-  margin: 1rem auto 0;
+  margin: 2.5rem auto 0;
   padding: 0 clamp(1rem, 4vw, 2rem);
 }
 

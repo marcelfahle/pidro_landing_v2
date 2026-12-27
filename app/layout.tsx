@@ -1,19 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
-// import { headers } from 'next/headers'; // Remove headers import
 import SessionProvider from "@/components/SessionProvider";
-import NavbarWrapper from "@/components/NavbarWrapper"; // Import NavbarWrapper
-// import Header from "@/components/header"; // Remove Header import
-import Footer from "@/components/Footer"; // Import Footer
-import HideOnBeta from "@/components/HideOnBeta";
+import { LayoutFooter, LayoutHeader } from "@/components/SiteChrome";
+import { bree, nunito } from "@/components/home/fonts";
 import "@/styles/globals.css";
-// import "./styles/iphone-frame.css"; // Can likely remove if only Header used it
 
+// Only the older pages use Inter, so it is not preloaded on the others.
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
+  preload: false,
 });
 
 // Every page names itself as canonical ("./" is its own path), unless it sets its own.
@@ -37,17 +35,20 @@ interface RootLayoutProps {
   children: React.ReactNode;
 }
 
-// This is the ROOT layout
-// It only contains html, body, SessionProvider, and global styles
 export default function RootLayout({ children }: RootLayoutProps) {
-  // Remove pathname check logic
-  // const headersList = headers();
-  // const pathname = headersList.get('x-invoke-path') ?? "/";
-  // const isHomePage = pathname === '/';
-
   return (
-    <html lang="en" className={`${inter.variable} antialiased`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${bree.variable} ${nunito.variable} antialiased`}
+      suppressHydrationWarning
+    >
       <head>
+        {/* Before the first paint, so the store badges never move: Google Play first on Android. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(/android/i.test(navigator.userAgent))document.documentElement.classList.add("android")`,
+          }}
+        />
         <Script
           defer
           src="https://plausible.io/js/pa-5EjBdQUI9pVbymcQPSSkB.js"
@@ -57,24 +58,11 @@ export default function RootLayout({ children }: RootLayoutProps) {
           {`window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init({customProperties:function(){var f=new URLSearchParams(location.search).get("from");return f?{from:f.slice(0,40)}:{}}})`}
         </Script>
       </head>
-      {/* Apply the base styling to the body tag */}
-      <body className="min-h-screen flex flex-col text-gray-200 pb-10 font-sans leading-[1.5] bg-[radial-gradient(circle,rgba(28,103,160,1)_0%,rgba(13,48,75,1)_100%)] [&_a]:text-[#ffe230] [&_a]:no-underline hover:[&_a]:text-yellow-300 [&_nav_a]:text-white hover:[&_nav_a]:text-[#ffe230]">
-        {/* SessionProvider wraps everything to make session available */}
+      <body className="min-h-screen flex flex-col text-gray-200 font-sans leading-[1.5] bg-[radial-gradient(circle,rgba(28,103,160,1)_0%,rgba(13,48,75,1)_100%)]">
         <SessionProvider>
-          <HideOnBeta>
-            <NavbarWrapper />
-          </HideOnBeta>
-          {/* Remove conditional Header rendering */}
-          {/* {isHomePage && <Header />} */}
-
-          {/* Apply layout constraints directly to main */}
-          <main className="flex-grow px-4 max-w-6xl mx-auto w-full">
-            {children}
-          </main>
-
-          <HideOnBeta>
-            <Footer />
-          </HideOnBeta>
+          <LayoutHeader />
+          <main className="flex-grow px-4 pb-10 max-w-6xl mx-auto w-full">{children}</main>
+          <LayoutFooter />
         </SessionProvider>
       </body>
     </html>

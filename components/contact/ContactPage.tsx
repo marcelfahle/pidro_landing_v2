@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
 import type { Lang } from "@/components/home/config";
 import { bree, nunito } from "@/components/home/fonts";
 import styles from "./contact.module.css";
@@ -10,8 +9,6 @@ type TopicKey = "account" | "bug" | "rules" | "other";
 
 const CONTACT_COPY = {
   en: {
-    backHome: "Back to Pidro",
-    rulesLink: "Rules",
     title: "Write to Marcel",
     lead: "Account trouble, a bug at the table, or a question about the rules. Messages go straight to Pidro support.",
     topicLabel: "What is it about?",
@@ -33,13 +30,8 @@ const CONTACT_COPY = {
     sentBody: "Thanks for writing. We will reply to",
     sendAnother: "Send another message",
     genericError: "Something went wrong. Please try again.",
-    homeHref: "/",
-    rulesHref: "/how-to-play-pidro",
-    altHref: "/kontakt",
   },
   sv: {
-    backHome: "Tillbaka till Pidro",
-    rulesLink: "Regler",
     title: "Skriv till Marcel",
     lead: "Problem med kontot, en bugg vid bordet eller en fråga om reglerna. Meddelandet går rakt till Pidro-supporten.",
     topicLabel: "Vad gäller det?",
@@ -61,9 +53,6 @@ const CONTACT_COPY = {
     sentBody: "Tack för att du skrev. Vi svarar till",
     sendAnother: "Skicka ett nytt meddelande",
     genericError: "Något gick fel. Försök igen om en stund.",
-    homeHref: "/sv",
-    rulesHref: "/regler",
-    altHref: "/contact",
   },
 } as const;
 
@@ -118,35 +107,6 @@ export function ContactPage({ lang }: { lang: Lang }) {
       data-parlor-page=""
       className={`${styles.page} ${bree.variable} ${nunito.variable}`}
     >
-      <div className={styles.topRow}>
-        <Link href={c.homeHref} className={styles.backLink}>
-          <span aria-hidden="true">←</span>
-          <span>{c.backHome}</span>
-        </Link>
-
-        <div className={styles.topRight}>
-          <Link href={c.rulesHref} className={styles.topLink}>
-            {c.rulesLink}
-          </Link>
-          <nav aria-label="Language" className={styles.langSwitch}>
-            <Link
-              href="/contact"
-              aria-current={lang === "en" ? "true" : undefined}
-              className={lang === "en" ? styles.langOn : styles.langOff}
-            >
-              EN
-            </Link>
-            <Link
-              href="/kontakt"
-              aria-current={lang === "sv" ? "true" : undefined}
-              className={lang === "sv" ? styles.langOn : styles.langOff}
-            >
-              SV
-            </Link>
-          </nav>
-        </div>
-      </div>
-
       <div className={styles.cardWrap}>
         <div className={styles.cardSheet}>
           <span className={styles.indexTop} aria-hidden="true">
