@@ -28,7 +28,7 @@ export default function TermsOfUsePage() {
       </h1>
       <div className={PROSE}>
         <p>
-          <em>Last updated 24 December 2026.</em>
+          <em>Last updated 27 December 2026.</em>
         </p>
         <p>
           We are <strong>Oneapps Ab Oy</strong>, a company governed by Finnish
@@ -241,6 +241,8 @@ export default function TermsOfUsePage() {
           deleted. A report includes the reported player&apos;s recent
           messages at that table. Our{" "}
           <Link href="/privacy-policy">Privacy Policy</Link> has the details.
+          To keep table talk within these rules we also review it, including
+          with automated tools.
         </p>
         <h3>3.5 Enforcement</h3>
         <p>
@@ -249,6 +251,12 @@ export default function TermsOfUsePage() {
           and take away your access to typed table talk, if we believe it
           breaks this Agreement. Serious or repeated breaches may lead to
           suspension under section 4.
+        </p>
+        <p>
+          If we pause your typing, the app tells you why and until when. Faces
+          and preset words keep working. If you think we got it wrong, tell us
+          with Tell us in the app or by email, and a person will look at it
+          again.
         </p>
 
         <h2>4. Term and termination</h2>

@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
       </h1>
       <div className={PROSE}>
         <p>
-          <em>Last updated 6 December 2026.</em>
+          <em>Last updated 27 December 2026.</em>
         </p>
         <p>
           This policy covers the <strong>Pidro</strong> and{" "}
@@ -117,13 +117,27 @@ export default function PrivacyPolicyPage() {
             Faces and preset words you send at the table, and typed messages
             for registered players aged 18 and over, are shown to the players
             at that table. We <strong>keep them for 30 days</strong> so we can
-            look into reports and disputes between players. Only Pidro staff
-            can read them, and deleting your account deletes them.
+            look into reports and disputes between players and keep table talk
+            within our rules. Pidro staff can read them. An automated service
+            that works for us also reads typed messages, without your name or
+            account number, to find insults and abuse. What it finds, a person
+            at Pidro looks at before anything happens; we keep its finding
+            with a copy of the messages for 180 days. Deleting your account
+            deletes them.
           </li>
           <li>
             If someone <strong>reports</strong> a player, we store the report:
             the reason, who reported whom, the game, and the reported
             player&apos;s recent messages at that table.
+          </li>
+          <li>
+            If we <strong>pause typing</strong> for an account because of what
+            was typed, we keep the pause: when it starts and ends, the reason,
+            and a copy of the messages it was for. An earlier pause makes the
+            next one longer for 180 days, and after that we delete that copy.
+            The pause itself, with its dates, stays for as long as the account
+            exists, and so does the copy if typing is switched off for good.
+            Deleting your account deletes it all.
           </li>
         </ul>
 
@@ -274,6 +288,14 @@ export default function PrivacyPolicyPage() {
             <strong>Helo</strong>: sends our emails.
           </li>
           <li>
+            <strong>OpenRouter</strong> (USA), with the AI model providers it
+            passes our requests to, such as Anthropic (USA): reads the messages
+            you send us, so that we can sort them and draft our answers. A
+            person at Pidro reads and sends every answer. It also reads typed
+            table talk, without names or account numbers, to find insults and
+            abuse.
+          </li>
+          <li>
             <strong>Vercel</strong> (global): hosts this website and forwards
             invitation links to our server.
           </li>
@@ -330,6 +352,11 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             <strong>Table talk</strong>: 30 days.
+          </li>
+          <li>
+            <strong>Typing pauses</strong>, and what the automated check of
+            table talk finds: the messages for 180 days, the dates for as long
+            as the account exists.
           </li>
           <li>
             <strong>Game records</strong>: the moves of every game, kept under
@@ -436,7 +463,10 @@ export default function PrivacyPolicyPage() {
           Reklam visas bara om du själv väljer att titta, bara för spelare
           över 18 utan Premium, och den är aldrig personanpassad.
           Chattmeddelanden sparas i 30 dagar så att vi kan utreda
-          anmälningar, och bara vi kan läsa dem. Vår server finns i Helsingfors. Du
+          anmälningar. En automatisk tjänst söker efter förolämpningar i dem,
+          utan ditt namn, och en människa hos oss avgör vad som händer. Om vi
+          pausar ditt skrivande sparar vi meddelandena det gällde i 180
+          dagar. Vår server finns i Helsingfors. Du
           raderar ditt konto under <strong>Profil → Radera konto</strong>.
           Frågor:{" "}
           <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.
