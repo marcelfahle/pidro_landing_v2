@@ -91,9 +91,9 @@ export const COPY: Record<Lang, HomeCopy> = {
     langName: "English",
     locale: "en_GB",
     meta: {
-      title: "Pidro: The classic 2 vs 2 card game for iOS and Android",
+      title: "Play Pidro Online: The Card Game in Your Browser or the App",
       description:
-        "Play Pidro online with friends or bots. Finnish rules and Louisiana rules, private tables, weekly leagues, and big clear cards on iPhone, iPad and Android.",
+        "Play Pidro online in your browser at play.pidro.online or in the free app for iPhone, iPad and Android. Two against two, with Finnish or Louisiana rules.",
     },
     corner: {
       rules: "Rules",
@@ -227,9 +227,9 @@ export const COPY: Record<Lang, HomeCopy> = {
     langName: "Svenska",
     locale: "sv_SE",
     meta: {
-      title: "Pidro: Det klassiska kortspelet två mot två för iOS och Android",
+      title: "Spela Pidro online: kortspelet i webbläsaren eller i appen",
       description:
-        "Spela Pidro online med vänner eller mot bottar. Finländska regler och Louisianaregler, egna bord, veckoligor och stora tydliga kort på iPhone, iPad och Android.",
+        "Spela Pidro online i webbläsaren på play.pidro.online eller i appen på iPhone, iPad och Android. Två mot två, med finländska regler eller Louisianaregler.",
     },
     corner: {
       rules: "Regler",

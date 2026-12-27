@@ -46,11 +46,12 @@ async function resolve(searchParams: SearchParams) {
 }
 
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
-  const { lang, phase } = await resolve(searchParams);
+  const { lang } = await resolve(searchParams);
   const c = COPY[lang];
-  const title = c.headline[phase];
-  const description = c.intro[phase];
-  const image = { url: `/new/og/${lang}-${phase}`, width: 1200, height: 630, alt: title };
+  // The new Pidro shipped on December 1, so search results and shares always say so.
+  const title = c.headline.after;
+  const description = c.intro.after;
+  const image = { url: `/new/og/${lang}-after`, width: 1200, height: 630, alt: title };
   return {
     // Absolute share URLs: the real domain in production, the deployment's own URL in previews.
     metadataBase: new URL(

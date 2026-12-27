@@ -1,4 +1,4 @@
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
 // import { headers } from 'next/headers'; // Remove headers import
@@ -15,6 +15,18 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
+
+// Every page names itself as canonical ("./" is its own path), unless it sets its own.
+export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.VERCEL_ENV === "production"
+      ? "https://www.pidro.online"
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:3000",
+  ),
+  alternates: { canonical: "./" },
+};
 
 // Tints the mobile browser chrome (status bar / toolbar) to the page's felt.
 export const viewport: Viewport = {

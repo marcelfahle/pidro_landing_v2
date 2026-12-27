@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { signIn } from "@/auth"; // Assuming signIn is exported from here
 import { redirect } from "next/navigation";
 import { AuthError } from "next-auth";
@@ -5,6 +6,10 @@ import LoginForm from "./LoginForm"; // Import the new client component
 
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  robots: { index: false },
+};
 
 // Define error messages for known error codes
 const errorMessages: { [key: string]: string } = {

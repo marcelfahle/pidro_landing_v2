@@ -33,7 +33,7 @@ export const COPY: Record<Lang, LaunchCopy> = {
     intro: {
       before:
         "This year I built a new Pidro, together with the players who tested it. On Tuesday, December 1, the app on your phone becomes the new one.",
-      after: "This year I built a new Pidro, together with the players who tested it. It is out today.",
+      after: "This year I built a new Pidro, together with the players who tested it. It is out now on iPhone, iPad and Android.",
     },
     todo: {
       title: "What do I have to do?",
@@ -70,7 +70,7 @@ export const COPY: Record<Lang, LaunchCopy> = {
     intro: {
       before:
         "I år har jag byggt ett nytt Pidro, tillsammans med spelarna som testade det. Tisdagen den 1 december blir appen på din telefon den nya.",
-      after: "I år har jag byggt ett nytt Pidro, tillsammans med spelarna som testade det. Den nya versionen är ute i dag.",
+      after: "I år har jag byggt ett nytt Pidro, tillsammans med spelarna som testade det. Det finns nu på iPhone, iPad och Android.",
     },
     todo: {
       title: "Vad behöver jag göra?",

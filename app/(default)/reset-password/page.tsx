@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import RequestResetLinkForm from "./RequestResetLinkForm";
 import ResetPasswordForm from "./ResetPasswordForm";
+
+export const metadata: Metadata = {
+  robots: { index: false },
+};
 
 // --- Server-Side Utilities (Placeholders) ---
 // Replace these with your actual server-side logic imports/implementations

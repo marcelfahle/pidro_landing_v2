@@ -4,7 +4,6 @@ import Link from "next/link";
 
 // Import assets (adjust paths as this is now a component)
 import appStoreLogo from "../public/badge-appstore.png";
-import macStoreLogo from "../public/badge-macstore.png";
 import playStoreLogo from "../public/badge-playstore.jpeg";
 
 export default function Footer() {
@@ -22,20 +21,6 @@ export default function Footer() {
                 alt="Download on the App Store"
                 height={40}
                 src={appStoreLogo}
-                className="rounded-[6px] border border-[#09afe6] max-h-[40px] !w-auto"
-              />
-            </a>
-          </li>
-          <li className="mx-[4px] inline-block">
-            <a
-              href="https://apps.apple.com/app/pidro/id1137091987"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Image
-                alt="Download on the Mac App Store"
-                height={40}
-                src={macStoreLogo}
                 className="rounded-[6px] border border-[#09afe6] max-h-[40px] !w-auto"
               />
             </a>
