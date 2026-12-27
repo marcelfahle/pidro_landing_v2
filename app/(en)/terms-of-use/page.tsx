@@ -23,7 +23,9 @@ export default function TermsOfUsePage() {
     <TextPage path="/terms-of-use" title="Terms of Use">
       <div className={text.prose}>
         <p>
-          <em>Last updated 27 December 2026.</em>
+          <em>
+            Last updated <time dateTime="2026-12-27">27 December 2026</time>.
+          </em>
         </p>
         <p>
           We are <strong>Oneapps Ab Oy</strong>, a company governed by Finnish

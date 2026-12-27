@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import type { Lang } from "@/components/home/config";
+import { NEWS_COPY } from "@/components/news/copy";
+import { FEED_HREF } from "./news";
 
 export const SITE = "https://www.pidro.online";
 
@@ -28,7 +30,7 @@ export interface PageMeta {
 }
 
 // What every page says about itself: title, description, canonical, its language twin,
-// Open Graph and the Twitter card.
+// the news feed in its language, Open Graph and the Twitter card.
 export function pageMeta({ lang, path, twin, title, description, image, article }: PageMeta): Metadata {
   const en = lang === "en" ? path : twin;
   const sv = lang === "sv" ? path : twin;
@@ -39,6 +41,7 @@ export function pageMeta({ lang, path, twin, title, description, image, article 
     alternates: {
       canonical: path,
       languages: { ...(en && { en }), ...(sv && { sv }), "x-default": en ?? path },
+      types: { "application/atom+xml": [{ url: FEED_HREF[lang], title: NEWS_COPY[lang].title }] },
     },
     openGraph: {
       ...(article

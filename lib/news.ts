@@ -18,6 +18,7 @@ export interface Version {
 }
 
 export const NEWS_HREF: Record<Lang, string> = { en: "/news", sv: "/nyheter" };
+export const FEED_HREF: Record<Lang, string> = { en: "/news/feed.xml", sv: "/nyheter/feed.xml" };
 
 const ORIGIN = (process.env.PIDRO_BACKEND_ORIGIN || "https://app.pidro.online").replace(/\/$/, "");
 

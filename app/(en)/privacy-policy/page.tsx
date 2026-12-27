@@ -25,7 +25,9 @@ export default function PrivacyPolicyPage() {
     <TextPage path="/privacy-policy" title="Privacy Policy">
       <div className={text.prose}>
         <p>
-          <em>Last updated 27 December 2026.</em>
+          <em>
+            Last updated <time dateTime="2026-12-27">27 December 2026</time>.
+          </em>
         </p>
         <p>
           This policy covers the <strong>Pidro</strong> and{" "}

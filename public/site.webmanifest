@@ -1,6 +1,8 @@
 {
-    "name": "",
-    "short_name": "",
+    "name": "Pidro",
+    "short_name": "Pidro",
+    "description": "The card game for two against two, with Finnish or Louisiana rules.",
+    "start_url": "/",
     "icons": [
         {
             "src": "/android-chrome-192x192.png",
@@ -13,7 +15,7 @@
             "type": "image/png"
         }
     ],
-    "theme_color": "#ffffff",
-    "background_color": "#ffffff",
+    "theme_color": "#0d304b",
+    "background_color": "#0d5087",
     "display": "standalone"
 }
