@@ -8,26 +8,40 @@ const nextConfig = {
   compiler: {
     styledComponents: true,
   },
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "www.datocms-assets.com",
-        port: "",
-      },
-      {
-        protocol: "https",
-        hostname: "s3-eu-west-1.amazonaws.com",
-        port: "",
-      },
-    ],
-  },
   async redirects() {
     // Old copies of the policies. The current ones are code pages
     // (app/(default)/privacy-policy, terms-of-use).
     return [
       { source: "/privacy", destination: "/privacy-policy", permanent: true },
       { source: "/terms", destination: "/terms-of-use", permanent: true },
+      // The old site's pages and posts (DatoCMS) and the old game's account pages.
+      // /reset-password is a route of its own, because a redirect here would keep the query.
+      { source: "/login", destination: "/", permanent: true },
+      { source: "/profile", destination: "/", permanent: true },
+      { source: "/support", destination: "/contact", permanent: true },
+      { source: "/data-deletion", destination: "/delete-account", permanent: true },
+      { source: "/sa-har-aterstaller-du-ditt-losenord-och-loggar-in-i-pidro", destination: "/kontakt", permanent: true },
+      { source: "/posts/sa-har-aterstaller-du-ditt-losenord-och-loggar-in-i-pidro", destination: "/kontakt", permanent: true },
+      { source: "/posts/how-to-reset-your-password-and-log-in-to-pidro", destination: "/contact", permanent: true },
+      { source: "/blog", destination: "/news", permanent: true },
+      { source: "/changelog", destination: "/news", permanent: true },
+      {
+        source:
+          "/posts/:slug(leaving-a-game-counts-as-a-loss-from-now-on|facebook-login-is-back|player-blacklist|pidro-game-updates-for-september-october|how-to-enjoy-a-game-of-pidro)",
+        destination: "/news",
+        permanent: true,
+      },
+      {
+        source:
+          "/posts/:slug(pidro-insights-elevate-your-pidro-skills-with-our-advanced-strategy-guide|the-queen-s-secret-power-in-pidro-unveiled|pidro-strategy-navigating-the-consequences-of-a-bad-call|are-you-counting-your-cards-right-in-pidro|pidro-insights-why-having-a-long-hand-beats-high-cards|pidro-101-common-beginner-mistakes-to-avoid|master-the-exciting-world-of-pidro-a-guide-to-the-classic-card-game)",
+        destination: "/how-to-play-pidro",
+        permanent: true,
+      },
+      { source: "/pidro-a-fantastic-alternative-to-pedro", destination: "/how-to-play-pidro", permanent: true },
+      // The in-app purchase pages showed Pidro Classic's prices.
+      { source: "/in-app-purchases-:store", destination: "/terms-of-use", permanent: true },
+      { source: "/subscription-cancellation", destination: "/terms-of-use", permanent: true },
+      { source: "/cancellation-survey", destination: "/terms-of-use", permanent: true },
       // Switch day: beta links (mails, shares) reach the store apps through /get.
       // Temporary, so a rollback of the server switch can drop it without stale caches.
       { source: "/beta", destination: "/get", permanent: false },

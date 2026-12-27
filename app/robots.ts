@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/profile", "/reset-password"],
+      disallow: ["/api/"],
     },
     sitemap: "https://www.pidro.online/sitemap.xml",
   };

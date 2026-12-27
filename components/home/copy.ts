@@ -37,7 +37,6 @@ export const COPY = {
       contact: "Contact",
       privacy: "Privacy",
       terms: "Terms",
-      purchases: "In-app purchases",
       deleteAccount: "Delete account",
     },
     stores: {
@@ -128,7 +127,6 @@ export const COPY = {
       contact: "Kontakt",
       privacy: "Integritet",
       terms: "Villkor",
-      purchases: "Köp i appen",
       deleteAccount: "Radera konto",
     },
     stores: {

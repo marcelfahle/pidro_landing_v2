@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
-import SessionProvider from "@/components/SessionProvider";
 import { LayoutFooter, LayoutHeader } from "@/components/SiteChrome";
 import { bree, nunito } from "@/components/home/fonts";
 import "@/styles/globals.css";
@@ -59,11 +58,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
         </Script>
       </head>
       <body className="min-h-screen flex flex-col text-gray-200 font-sans leading-[1.5] bg-[radial-gradient(circle,rgba(28,103,160,1)_0%,rgba(13,48,75,1)_100%)]">
-        <SessionProvider>
-          <LayoutHeader />
-          <main className="flex-grow px-4 pb-10 max-w-6xl mx-auto w-full">{children}</main>
-          <LayoutFooter />
-        </SessionProvider>
+        <LayoutHeader />
+        <main className="flex-grow px-4 pb-10 max-w-6xl mx-auto w-full">{children}</main>
+        <LayoutFooter />
       </body>
     </html>
   );

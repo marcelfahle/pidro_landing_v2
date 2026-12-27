@@ -9,7 +9,6 @@ export function SiteFooter({ lang }: { lang: Lang }) {
     [lang === "sv" ? "/kontakt" : "/contact", c.contact],
     ["/privacy-policy", c.privacy],
     ["/terms-of-use", c.terms],
-    [`/in-app-purchases-ios-${lang}`, c.purchases],
     ["/delete-account", c.deleteAccount],
   ];
   return (
