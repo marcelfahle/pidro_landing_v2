@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { request } from "@/lib/datocms";
 import { draftMode } from "next/headers";
+import { notFound } from "next/navigation";
 import { toNextMetadata } from "react-datocms";
 
 // --- DatoCMS Query ---
@@ -65,11 +66,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const page = await getPageData(slug);
 
+  // Only an empty answer means no such page. A DatoCMS error throws instead,
+  // so a real page never turns into a 404.
   if (!page) {
-    // Handle case where page is not found, perhaps return default metadata or throw an error
-    return {
-      title: "Page Not Found",
-    };
+    notFound();
   }
   // Use react-datocms utility to convert meta tags
   return toNextMetadata(page.seo || []);
@@ -89,13 +89,7 @@ export default async function Page({
   const page = await getPageData(slug);
 
   if (!page) {
-    // Optional: Render a specific not-found component or redirect
-    // For now, we rely on generateMetadata potentially handling the title
-    // and the layout providing the main structure.
-    // You might want to use Next.js's notFound() function here.
-    // import { notFound } from 'next/navigation';
-    // notFound();
-    return null; // Or a dedicated "Not Found" message/component
+    notFound();
   }
 
   return (
