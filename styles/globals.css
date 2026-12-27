@@ -3,46 +3,7 @@
 @tailwind utilities;
 
 /* Felt-dark root so overscroll and the area behind mobile browser bars match
-   the page instead of flashing white (body paints the radial gradient). */
+   the page's cloth and footer instead of flashing white. */
 html {
   background-color: #0d304b;
-}
-
-/* Remove default body styles as layout controls background/text color */
-/* 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-}
-*/
-
-/* The older pages keep yellow links on the felt. The new pages ([data-page]),
-   the header and the footer style their own. */
-main:not(:has([data-page])) a {
-  color: #ffe230;
-  text-decoration: none;
-}
-
-main:not(:has([data-page])) a:hover {
-  color: #fde047;
-}
-
-/* Keep dark mode variable definitions if you plan to use them elsewhere */
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
 }

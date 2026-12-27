@@ -1,3 +1,5 @@
+import { TextPage } from "@/components/TextPage";
+import text from "@/components/text.module.css";
 import { pageMeta } from "@/lib/meta";
 
 // Google Play links here from the Pidro Beta data safety form, so the steps
@@ -12,22 +14,11 @@ export const metadata = pageMeta({
     "How to delete your Pidro account in the app or by email, what is deleted, and what we keep, such as results of games played with others.",
 });
 
-const PROSE = `mx-auto max-w-[640px]
-  prose prose-invert lg:prose-xl
-  prose-p:text-gray-200
-  prose-headings:text-[#ffe230]
-  prose-ul:list-disc prose-ol:list-decimal
-  prose-li:marker:text-gray-400
-  prose-strong:text-gray-100
-  prose-a:text-[#ffe230] hover:prose-a:text-yellow-300`;
 
 export default function DeleteAccountPage() {
   return (
-    <div className="mx-auto font-sans py-8 px-4">
-      <h1 className="text-5xl font-bold text-[#ffe230] mt-6 mb-8 text-center">
-        Delete your Pidro account
-      </h1>
-      <div className={PROSE}>
+    <TextPage title="Delete your Pidro account">
+      <div className={text.prose}>
         <p>
           This page explains how to delete your account in <strong>Pidro</strong>{" "}
           and <strong>Pidro Beta</strong>, the card game apps by Oneapps Ab Oy.
@@ -81,8 +72,8 @@ export default function DeleteAccountPage() {
 
         <hr />
 
-        <h2>På svenska</h2>
-        <p>
+        <h2 lang="sv">På svenska</h2>
+        <p lang="sv">
           Öppna Pidro, tryck på <strong>Profil</strong> och sedan{" "}
           <strong>Radera konto</strong>. Kommer du inte in i appen? Mejla{" "}
           <a href="mailto:marcel@pidro.online?subject=Radera%20mitt%20Pidro-konto">
@@ -93,6 +84,6 @@ export default function DeleteAccountPage() {
           inte.
         </p>
       </div>
-    </div>
+    </TextPage>
   );
 }

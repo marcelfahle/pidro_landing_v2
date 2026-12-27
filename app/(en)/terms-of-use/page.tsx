@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { TextPage } from "@/components/TextPage";
+import text from "@/components/text.module.css";
 import { pageMeta } from "@/lib/meta";
 
 // The app's age screen ("By continuing you agree") and Settings link here.
@@ -12,24 +14,13 @@ export const metadata = pageMeta({
     "The terms for playing Pidro by Oneapps Ab Oy: your license to play, conduct and table talk, purchases, and how Premium subscriptions renew.",
 });
 
-const PROSE = `mx-auto max-w-[640px]
-  prose prose-invert lg:prose-xl
-  prose-p:text-gray-200
-  prose-headings:text-[#ffe230]
-  prose-ul:list-disc prose-ol:list-decimal
-  prose-li:marker:text-gray-400
-  prose-strong:text-gray-100
-  prose-a:text-[#ffe230] hover:prose-a:text-yellow-300`;
 
 const CONTACT = "marcel@pidro.online";
 
 export default function TermsOfUsePage() {
   return (
-    <div className="mx-auto font-sans py-8 px-4">
-      <h1 className="text-5xl font-bold text-[#ffe230] mt-6 mb-8 text-center">
-        Terms of Use
-      </h1>
-      <div className={PROSE}>
+    <TextPage title="Terms of Use">
+      <div className={text.prose}>
         <p>
           <em>Last updated 27 December 2026.</em>
         </p>
@@ -554,6 +545,6 @@ export default function TermsOfUsePage() {
           right) to enforce it against you as a third-party beneficiary.
         </p>
       </div>
-    </div>
+    </TextPage>
   );
 }
