@@ -26,7 +26,6 @@ export function cardName(lang: Lang, id: string) {
 
 export const COPY = {
   en: {
-    locale: "en_GB",
     meta: {
       title: "Play Pidro Online: The Card Game in Your Browser or the App",
       description:
@@ -116,7 +115,6 @@ export const COPY = {
     closing: "Your seat is free",
   },
   sv: {
-    locale: "sv_SE",
     meta: {
       title: "Spela Pidro online: kortspelet i webbläsaren eller i appen",
       description:

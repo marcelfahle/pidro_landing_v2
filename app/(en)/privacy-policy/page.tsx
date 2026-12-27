@@ -1,16 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMeta } from "@/lib/meta";
 
 // The app (Settings → Privacy), the invite pages and both store listings link
 // here, and the App Store privacy labels and Play Data safety form are filled
 // in from this page. Keep it in step with the code in pidro_backend and
 // pidro_frontend (data inventory of 2026-11-22, PID-443) when either changes.
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  lang: "en",
+  path: "/privacy-policy",
   title: "Privacy Policy | Pidro",
   description:
-    "What Pidro collects, why, who helps us run it, how long we keep it, and how to delete it.",
-};
+    "What the Pidro apps and pidro.online collect, why, who helps us run the game, how long we keep it, and how to delete your account.",
+});
 
 const PROSE = `mx-auto max-w-[640px]
   prose prose-invert lg:prose-xl

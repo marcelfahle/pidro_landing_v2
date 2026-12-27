@@ -1,19 +1,21 @@
-/* The site's frame: header, footer, the blue cloth, and what the home and rules pages share. */
+/* The site's frame: header, footer, the blue cloth, and what the pages share. */
+
+.body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+.main {
+  flex-grow: 1;
+}
 
 .page {
   font-family: var(--font-nunito), system-ui, sans-serif;
   color: #08243d;
   background: #fff;
   overflow-x: clip;
-}
-
-:global(body):has(.page) {
-  background: #fff;
-}
-
-:global(main):has(.page) {
-  max-width: none;
-  padding: 0;
 }
 
 .page a {
@@ -55,10 +57,6 @@
   justify-content: space-between;
   column-gap: 32px;
   font-family: var(--font-nunito), system-ui, sans-serif;
-}
-
-.headerBand {
-  padding-bottom: 16px;
 }
 
 .logo {
@@ -135,6 +133,34 @@
   margin-left: auto;
   color: #fff;
   font-size: 16px;
+}
+
+/* The top of a page: the header, then the headline on the cloth */
+
+.top {
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+
+/* One column, as wide as the text below it. */
+.narrow {
+  max-width: 768px;
+}
+
+.h1 {
+  margin: 0;
+  font-family: var(--font-bree), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(38px, 4.6vw, 56px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.line {
+  margin: 14px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 /* Type */
@@ -229,4 +255,21 @@
   font-size: 26px;
   line-height: 1;
   color: #c3172f;
+}
+
+/* The ways on from a missing page */
+
+.ways {
+  margin: 0 auto;
+  padding-top: 40px;
+  padding-bottom: 88px;
+  list-style: none;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.ways a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
 }

@@ -22,7 +22,7 @@ export function generateStaticParams() {
 async function breeSerif() {
   try {
     return await readFile(
-      join(process.cwd(), "app/(default)/new/og/[variant]/BreeSerif-Regular.ttf"),
+      join(process.cwd(), "app/(launch)/new/og/[variant]/BreeSerif-Regular.ttf"),
     );
   } catch {
     return null;

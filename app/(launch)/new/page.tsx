@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { pageMeta } from "@/lib/meta";
 import { LaunchContent, type Platform } from "./LaunchContent";
 import { COPY, LANGS, type Lang, type Phase } from "./copy";
 import { isLaunched } from "./config";
@@ -49,35 +50,14 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   const { lang } = await resolve(searchParams);
   const c = COPY[lang];
   // The new Pidro shipped on December 1, so search results and shares always say so.
-  const title = c.headline.after;
-  const description = c.intro.after;
-  const image = { url: `/new/og/${lang}-after`, width: 1200, height: 630, alt: title };
-  return {
-    // Absolute share URLs: the real domain in production, the deployment's own URL in previews.
-    metadataBase: new URL(
-      process.env.VERCEL_ENV === "production"
-        ? "https://www.pidro.online"
-        : process.env.VERCEL_URL
-          ? `https://${process.env.VERCEL_URL}`
-          : "http://localhost:3000",
-    ),
-    title,
-    description,
-    alternates: {
-      canonical: `/new?lang=${lang}`,
-      languages: { en: "/new?lang=en", sv: "/new?lang=sv" },
-    },
-    openGraph: {
-      type: "website",
-      siteName: "Pidro",
-      url: `/new?lang=${lang}`,
-      title,
-      description,
-      locale: lang === "sv" ? "sv_SE" : "en_GB",
-      images: [image],
-    },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
-  };
+  return pageMeta({
+    lang,
+    path: `/new?lang=${lang}`,
+    twin: `/new?lang=${lang === "sv" ? "en" : "sv"}`,
+    title: c.headline.after,
+    description: c.intro.after,
+    image: `/new/og/${lang}-after`,
+  });
 }
 
 export default async function LaunchPage({ searchParams }: { searchParams: SearchParams }) {

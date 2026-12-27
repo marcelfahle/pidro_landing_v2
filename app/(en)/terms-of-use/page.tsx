@@ -1,13 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMeta } from "@/lib/meta";
 
 // The app's age screen ("By continuing you agree") and Settings link here.
 // Keep the age, ads and table-talk rules in step with the app (PID-443).
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  lang: "en",
+  path: "/terms-of-use",
   title: "Terms of Use | Pidro",
-  description: "The terms for playing Pidro, by Oneapps Ab Oy.",
-};
+  description:
+    "The terms for playing Pidro by Oneapps Ab Oy: your license to play, conduct and table talk, purchases, and how Premium subscriptions renew.",
+});
 
 const PROSE = `mx-auto max-w-[640px]
   prose prose-invert lg:prose-xl

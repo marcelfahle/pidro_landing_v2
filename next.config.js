@@ -8,9 +8,14 @@ const nextConfig = {
   compiler: {
     styledComponents: true,
   },
+  // Every language has its own root layout, so an address that matches no page
+  // needs a 404 page of its own (app/global-not-found.tsx).
+  experimental: {
+    globalNotFound: true,
+  },
   async redirects() {
     // Old copies of the policies. The current ones are code pages
-    // (app/(default)/privacy-policy, terms-of-use).
+    // (app/(en)/privacy-policy, terms-of-use).
     return [
       { source: "/privacy", destination: "/privacy-policy", permanent: true },
       { source: "/terms", destination: "/terms-of-use", permanent: true },

@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 
 // Google Play links here from the Pidro Beta data safety form, so the steps
 // and what is kept must match the app (Profile → Delete account) and the
 // server's deletion recipe (Accounts.delete_user, the 30-day guest reaper).
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
+  lang: "en",
+  path: "/delete-account",
   title: "Delete your Pidro account",
   description:
-    "How to delete your account in Pidro and Pidro Beta, and what is deleted.",
-};
+    "How to delete your Pidro account in the app or by email, what is deleted, and what we keep, such as results of games played with others.",
+});
 
 const PROSE = `mx-auto max-w-[640px]
   prose prose-invert lg:prose-xl
