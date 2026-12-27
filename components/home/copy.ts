@@ -184,7 +184,7 @@ export const COPY: Record<Lang, HomeCopy> = {
         },
         {
           q: "Finnish Pidro vs. Louisiana Pidro",
-          a: "Both rule sets have their own tables in the app. Finnish Pidro is the traditional Ostrobothnian game where players can go cold and re-deal to six cards. Louisiana Pidro keeps all four players in every trick for faster hands.",
+          a: "Both rule sets have their own tables in the app. Finnish Pidro is the traditional Ostrobothnian game where players can go cold and re-deal to six cards. In Louisiana Pidro other suits are played too, and you are out of the hand only when trump is led and you have none.",
         },
         {
           q: "What if someone quits mid-game?",
@@ -279,7 +279,7 @@ export const COPY: Record<Lang, HomeCopy> = {
         table: {
           tab: "Bordet",
           caption: "Stora, tydliga kort på telefon och iPad. Spela på bredden eller på höjden, med Räkna åt mig när du vill.",
-          alt: "En Pidrogiv på blå filt med hjärter som trumf",
+          alt: "En Pidrogiv på blå filt med hjärter som sort",
         },
         friends: {
           tab: "Vänner",
@@ -316,11 +316,11 @@ export const COPY: Record<Lang, HomeCopy> = {
       items: [
         {
           q: "Vad är Pidro för kortspel?",
-          a: "Pidro är det klassiska sticktagningsspelet för fyra spelare, två mot två, som spelas i Österbotten, resten av Finland, Sverige och Louisiana. Man bjuder mellan 6 och 14, väljer trumffärg och spelar om de 14 poängkorten i varje giv.",
+          a: "Pidro är det klassiska sticktagningsspelet för fyra spelare, två mot två, som spelas i Österbotten, resten av Finland, Sverige och Louisiana. Man bjuder mellan 6 och 14, väljer sort och spelar om de 14 poängkorten i varje giv.",
         },
         {
           q: "Finländska regler och Louisianaregler",
-          a: "Båda varianterna har egna bord i appen. Finländska regler är det traditionella österbottniska spelet där man kan bli kall och får fylla på till sex kort. Med Louisianaregler sitter ingen ute och givarna går snabbare.",
+          a: "Båda varianterna har egna bord i appen. Finländska regler är det traditionella österbottniska spelet där man kan bli kall och får fylla på till sex kort. Med Louisianaregler spelas också andra färger, och du är ute ur given bara när trumf spelas ut och du inte har någon.",
         },
         {
           q: "Vad händer om någon lämnar mitt i ett parti?",

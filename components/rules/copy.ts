@@ -98,7 +98,7 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
         {
           num: "2",
           title: "Keep only trumps, refill to 6",
-          body: "In Finnish rules, every player discards all non-trump cards and gets dealt back up to 6 cards from the deck. Only trumps will be played.",
+          body: "In Finnish rules, the other three discard all non-trump cards and get dealt back up to 6 cards from the deck. The dealer keeps their cards, takes the rest of the deck and picks the best 6. Only trumps will be played.",
         },
         {
           num: "3",
@@ -140,10 +140,10 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
         title: "Louisiana Pidro",
         tag: "All suits in play",
         rows: [
-          "Lowest bid is 7.",
-          "You can lead any suit; follow it or play trump. When trump is led, follow trump if you can.",
-          "The highest trump wins. With no trump, the highest card of the led suit wins.",
-          "Nobody sits out. All four players play all six tricks.",
+          "Lowest bid is 7. Game to 62.",
+          "When trump is led, play a trump. If you have none, you are out of the hand.",
+          "When another suit is led, follow it or play a trump. If you can't follow, play any card.",
+          "The highest trump wins, otherwise the highest card of the suit led. The hand ends with the last trump.",
         ],
       },
     },
@@ -161,10 +161,10 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
     backHome: "Tillbaka till Pidro",
     contact: "Kontakt",
     title: "Så spelar du Pidro",
-    hook: "Fyra spelare, två mot två. När trumffärgen är vald är det bara en färg som räknas, plus den andra femman i samma färg.",
+    hook: "Fyra spelare, två mot två. När sorten är vald räknas bara den, plus den andra femman i samma färg.",
     ladder: {
       heading: "De 14 trumfkorten, från högst till lägst",
-      prompt: "Välj trumffärg för att se vilken femma som följer med:",
+      prompt: "Välj sort för att se vilken femma som följer med:",
       suits: {
         hearts: "Hjärter",
         diamonds: "Ruter",
@@ -172,7 +172,7 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
         clubs: "Klöver",
       },
       wrongFiveNote: (trump, wrong) =>
-        `När ${trump} är trumf blir ${wrong} fem också en trumf. Den ligger precis under ${trump} fem, och båda femmorna ger 5 poäng var.`,
+        `När ${trump} är sort blir ${wrong} fem också en trumf. Den ligger precis under ${trump} fem, och båda femmorna ger 5 poäng var.`,
       highest: "Högst",
       lowest: "Lägst",
       rightFive: "Rätt 5",
@@ -187,12 +187,12 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
         {
           num: "1",
           title: "Dela ut 9 kort och bjud (6 till 14)",
-          body: "Alla får 9 kort. Med start till vänster om givaren bjuder man hur många av de 14 poängen ens lag klarar att ta hem, eller passar. Högsta budet väljer trumf.",
+          body: "Alla får 9 kort. Med start till vänster om givaren bjuder man hur många av de 14 poängen ens lag klarar att ta hem, eller passar. Högsta budet väljer sort.",
         },
         {
           num: "2",
           title: "Behåll bara trumf och fyll på till 6",
-          body: "Med finländska regler lägger alla bort allt som inte är trumf och får nya kort upp till 6 kort på hand. Bara trumf spelas.",
+          body: "Med finländska regler lägger de andra tre bort allt som inte är trumf och får nya kort upp till 6 kort på hand. Givaren behåller sina kort, tar resten av leken och väljer de 6 bästa. Bara trumf spelas.",
         },
         {
           num: "3",
@@ -208,8 +208,8 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
     },
     quiz: {
       heading: "Testa ett stick",
-      lead: "Hjärter är trumf. Fyra kort ligger på bordet. Tryck på kortet som vinner sticket.",
-      trumpBadge: "Trumf: ♥ Hjärter",
+      lead: "Hjärter är sort. Fyra kort ligger på bordet. Tryck på kortet som vinner sticket.",
+      trumpBadge: "Sort: ♥ Hjärter",
       prompt: "Vilket kort tar hem sticket?",
       correctTitle: "Helt rätt. Hjärter knekt vinner.",
       wrongTitle: "Nära! Hjärter knekt tar hem sticket.",
@@ -234,10 +234,10 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
         title: "Louisianaregler",
         tag: "Alla färger i spel",
         rows: [
-          "Lägsta bud är 7.",
-          "Du får spela ut vilken färg som helst; följ färg eller trumfa. Spelas trumf ut måste du följa trumf om du kan.",
-          "Högsta trumf vinner. Utan trumf vinner högsta kortet i den utspelade färgen.",
-          "Ingen sitter ute. Alla fyra spelar samtliga sex stick.",
+          "Lägsta bud är 7. Man spelar till 62.",
+          "Spelas trumf ut lägger du en trumf. Har du ingen är du ute ur given.",
+          "Spelas en annan färg ut följer du färg eller lägger en trumf. Kan du inte följa får du lägga vilket kort som helst.",
+          "Högsta trumfen tar sticket, annars högsta kortet i utspelad färg. Given slutar med sista trumfen.",
         ],
       },
     },
