@@ -3,6 +3,7 @@ import Link from "next/link";
 import logo from "@/public/logo-v3.png";
 import { HOME_HREF, LESSON_HREF, RULES_HREF, type Lang } from "@/components/home/config";
 import { COPY } from "@/components/home/copy";
+import { NEWS_HREF } from "@/lib/news";
 import { PlayButton } from "./PlayButton";
 import styles from "./site.module.css";
 
@@ -16,6 +17,9 @@ export function SiteHeader({ lang, twin }: { lang: Lang; twin: string }) {
         <Image src={logo} alt="Pidro" sizes="(max-width: 700px) 148px, 184px" loading="eager" fetchPriority="low" className={styles.logo} />
       </Link>
       <nav aria-label={c.label} className={styles.nav}>
+        <Link href={NEWS_HREF[lang]} className={styles.navLink}>
+          {c.news}
+        </Link>
         {LESSON_HREF && (
           <Link href={LESSON_HREF} className={styles.navLink}>
             {c.learn}

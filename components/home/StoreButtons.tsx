@@ -21,7 +21,7 @@ const BADGES = {
 };
 
 type Store = "app_store" | "google_play" | "browser";
-type Placement = "hero" | "closing" | "rules" | "header";
+type Placement = "hero" | "closing" | "rules" | "news" | "header";
 
 export function countStoreTap(store: Store, lang: Lang, placement: Placement) {
   const from = new URLSearchParams(window.location.search).get("from");

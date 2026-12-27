@@ -31,7 +31,7 @@ export const COPY = {
       description:
         "Play Pidro online in your browser at play.pidro.online or in the free app for iPhone, iPad and Android. Two against two, with Finnish or Louisiana rules.",
     },
-    nav: { label: "Main", home: "Pidro, home", learn: "Learn", rules: "Rules", play: "Play", other: "Svenska" },
+    nav: { label: "Main", home: "Pidro, home", news: "News", learn: "Learn", rules: "Rules", play: "Play", other: "Svenska" },
     footer: {
       contact: "Contact",
       privacy: "Privacy",
@@ -120,7 +120,7 @@ export const COPY = {
       description:
         "Spela Pidro online i webbläsaren på play.pidro.online eller i appen på iPhone, iPad och Android. Två mot två, med finländska regler eller Louisianaregler.",
     },
-    nav: { label: "Meny", home: "Pidro, startsidan", learn: "Lär dig", rules: "Regler", play: "Spela", other: "English" },
+    nav: { label: "Meny", home: "Pidro, startsidan", news: "Nyheter", learn: "Lär dig", rules: "Regler", play: "Spela", other: "English" },
     footer: {
       contact: "Kontakt",
       privacy: "Integritet",

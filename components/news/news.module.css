@@ -1,0 +1,211 @@
+/* The news list and a post, as drawn: white below the cloth, dark text. */
+
+.when {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #4a6379;
+}
+
+.list {
+  padding-bottom: 56px;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.list h2 {
+  font-family: var(--font-bree), Georgia, serif;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.list h2 a,
+.list h2 a:hover {
+  color: #08243d;
+  text-decoration: none;
+}
+
+.list h2 a:hover {
+  text-decoration: underline;
+}
+
+.list h2 + p {
+  margin-top: 10px;
+}
+
+.lead {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 28px 48px;
+  align-items: center;
+  padding: 56px 0;
+}
+
+.lead img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.lead h2 {
+  font-size: clamp(32px, 3.4vw, 42px);
+  line-height: 1.12;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 4px 48px;
+  padding: 32px 0;
+  border-top: 1px solid #d5e0e9;
+}
+
+.row:first-child {
+  margin-top: 24px;
+}
+
+.row .when {
+  padding-top: 5px;
+}
+
+.row h2 {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+/* A post */
+
+.article {
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 48px 24px 0;
+  font-size: 21px;
+  line-height: 1.65;
+}
+
+.article p,
+.article ul {
+  margin: 0 0 1.1em;
+}
+
+.article ul {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+.article li + li {
+  margin-top: 0.4em;
+}
+
+.article strong {
+  font-weight: 800;
+}
+
+.article a {
+  overflow-wrap: anywhere;
+}
+
+.article .pic {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 36px;
+  border-radius: 12px;
+}
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 12px;
+  padding: 28px 0;
+  border-top: 1px solid #d5e0e9;
+}
+
+.share button {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 2px solid #0d5087;
+  border-radius: 10px;
+  background: #fff;
+  color: #0d5087;
+  font: 800 18px var(--font-nunito), system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.share button:hover {
+  background: #e9f2f8;
+}
+
+.share p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.more {
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 24px 24px 72px;
+}
+
+.more h2 {
+  margin-bottom: 8px;
+  font-family: var(--font-bree), Georgia, serif;
+  font-weight: 400;
+  font-size: 30px;
+}
+
+.more ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more a {
+  display: block;
+  padding: 14px 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* The store badges */
+
+.get {
+  padding: 48px 0 56px;
+  background: #e9f2f8;
+}
+
+.getWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.get .getTitle {
+  margin: 0 0 6px;
+  font-family: var(--font-bree), Georgia, serif;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+@media (max-width: 700px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .lead {
+    padding: 32px 0 40px;
+  }
+
+  .article {
+    padding-top: 32px;
+    font-size: 20px;
+  }
+}
