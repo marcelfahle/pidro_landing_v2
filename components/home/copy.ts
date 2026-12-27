@@ -99,7 +99,7 @@ export const COPY = {
       items: [
         {
           q: "Is Pidro free?",
-          a: "Yes. You can play people and bots for free on iPhone, iPad, Android and in the browser. Pidro Premium takes away the ads and lets you set your own table.",
+          a: "Yes. You can play people and bots for free on iPhone, iPad, Android and in the browser. Pidro Premium takes away the ads and lets you choose how your table and cards look.",
         },
         {
           q: "Can I play with my friends?",
@@ -191,7 +191,7 @@ export const COPY = {
       items: [
         {
           q: "Är Pidro gratis?",
-          a: "Ja. Du kan spela mot andra och mot bottar gratis på iPhone, iPad, Android och i webbläsaren. Pidro Premium tar bort reklamen och låter dig ställa in ditt eget bord.",
+          a: "Ja. Du kan spela mot andra och mot bottar gratis på iPhone, iPad, Android och i webbläsaren. Pidro Premium tar bort reklamen och låter dig välja hur ditt bord och dina kort ser ut.",
         },
         {
           q: "Kan jag spela med mina vänner?",
