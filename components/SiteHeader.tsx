@@ -3,6 +3,7 @@ import Link from "next/link";
 import logo from "@/public/logo-v3.png";
 import { HOME_HREF, LESSON_HREF, RULES_HREF, type Lang } from "@/components/home/config";
 import { COPY } from "@/components/home/copy";
+import { PlayButton } from "./PlayButton";
 import styles from "./site.module.css";
 
 // The header sits on the cloth of the page it opens. `twin` is the same page in the other language.
@@ -23,12 +24,10 @@ export function SiteHeader({ lang, twin }: { lang: Lang; twin: string }) {
         <Link href={RULES_HREF[lang]} className={styles.navLink}>
           {c.rules}
         </Link>
-        <Link href="/login" className={styles.navLink}>
-          {c.signIn}
-        </Link>
         <Link href={twin} hrefLang={other} lang={other} className={styles.navLink}>
           {c.other}
         </Link>
+        <PlayButton lang={lang} />
       </nav>
     </header>
   );

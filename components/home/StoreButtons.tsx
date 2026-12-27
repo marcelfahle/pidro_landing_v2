@@ -20,18 +20,23 @@ const BADGES = {
   sv: { appStore: appStoreSv, googlePlay: googlePlaySv },
 };
 
+type Store = "app_store" | "google_play" | "browser";
+type Placement = "hero" | "closing" | "rules" | "header";
+
+export function countStoreTap(store: Store, lang: Lang, placement: Placement) {
+  const from = new URLSearchParams(window.location.search).get("from");
+  window.plausible?.("Store tap", {
+    props: { store, lang, from: from?.slice(0, 40) ?? "none", placement },
+  });
+}
+
 // The store badges, then the browser link. On Android, html.android (set in the root
 // layout before the first paint) puts Google Play first. Every tap is a "Store tap".
-export function StoreButtons({ lang, placement }: { lang: Lang; placement: "hero" | "closing" | "rules" }) {
+export function StoreButtons({ lang, placement }: { lang: Lang; placement: Exclude<Placement, "header"> }) {
   const c = COPY[lang].stores;
   const eager = placement === "hero" ? "eager" : "lazy";
 
-  function count(store: "app_store" | "google_play" | "browser") {
-    const from = new URLSearchParams(window.location.search).get("from");
-    window.plausible?.("Store tap", {
-      props: { store, lang, from: from?.slice(0, 40) ?? "none", placement },
-    });
-  }
+  const count = (store: Store) => countStoreTap(store, lang, placement);
 
   return (
     <>

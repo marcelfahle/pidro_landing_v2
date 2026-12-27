@@ -86,6 +86,24 @@
   font-size: 17px;
 }
 
+.nav .play,
+.nav .play:hover {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 10px;
+  color: #07264c;
+  background: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.nav .play:hover {
+  background: #e3f1fb;
+}
+
 /* Footer */
 
 .footer {
