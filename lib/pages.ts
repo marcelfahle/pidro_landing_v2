@@ -4,6 +4,7 @@
 export const PAGES = {
   home: { en: "/", sv: "/sv", updated: "2026-12-27" },
   rules: { en: "/how-to-play-pidro", sv: "/regler", updated: "2026-12-27" },
+  launch: { en: "/new?lang=en", sv: "/new?lang=sv", updated: "2026-12-27" },
   contact: { en: "/contact", sv: "/kontakt", updated: "2026-12-01" },
   privacy: { en: "/privacy-policy", updated: "2026-12-27" },
   terms: { en: "/terms-of-use", updated: "2026-12-27" },

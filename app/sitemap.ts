@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { LANGS, type Lang } from "@/components/home/config";
-import { getNews, NEWS_HREF, postHref } from "@/lib/news";
+import { getNews, NEWS_HREF, NEWS_ON, postHref } from "@/lib/news";
 import { PAGES } from "@/lib/pages";
 import { at } from "@/lib/schema";
 
@@ -25,12 +25,14 @@ function entries(twins: Twins, lastModified: Partial<Record<Lang, string>>): Met
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const fixed = Object.values(PAGES).flatMap(({ updated, ...twins }) => entries(twins, { en: updated, sv: updated }));
+  if (!NEWS_ON) return fixed;
   const posts = await getNews();
   // A list changed when its newest post changed.
   const newest = (lang: Lang) =>
     posts.flatMap((post) => (post[lang] ? [post.updated_at] : [])).sort().pop();
   return [
-    ...Object.values(PAGES).flatMap(({ updated, ...twins }) => entries(twins, { en: updated, sv: updated })),
+    ...fixed,
     ...entries(NEWS_HREF, { en: newest("en"), sv: newest("sv") }),
     ...posts.flatMap((post) =>
       entries(

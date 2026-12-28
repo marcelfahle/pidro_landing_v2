@@ -17,6 +17,10 @@ export interface Version {
   body: string;
 }
 
+// News is parked while this is false: no links, no sitemap, no feed links. The switch is
+// `newsOn` in next.config.js, which also sends /news and /nyheter home while it is off.
+export const NEWS_ON = process.env.PIDRO_NEWS === "on";
+
 export const NEWS_HREF: Record<Lang, string> = { en: "/news", sv: "/nyheter" };
 export const FEED_HREF: Record<Lang, string> = { en: "/news/feed.xml", sv: "/nyheter/feed.xml" };
 

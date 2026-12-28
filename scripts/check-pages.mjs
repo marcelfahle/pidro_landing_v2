@@ -2,6 +2,8 @@
 // a unique title, a unique description of 50 to 170 characters, a canonical that is
 // the page itself, the right lang, language twins that point back, one h1, valid
 // JSON-LD, and a share picture that answers 200, is 1200x630 and under 300 KB.
+// While News is parked (its addresses lead home), it also fails when a page, the 404
+// page or llms.txt links to /news or /nyheter, or when a News address does not lead home.
 //
 //   node scripts/check-pages.mjs https://pidro-landing-v2-git-pid-870-....vercel.app
 //
@@ -41,13 +43,43 @@ function size(buf) {
   return [0, 0];
 }
 
+// Pages are read as Bing reads them. Next.js puts a dynamic page's metadata (/new) in
+// the head only for crawlers that do not run scripts, such as Bing and link previews.
+const CRAWLER = { "User-Agent": "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)" };
+
 async function fetchPage(url) {
-  const res = await fetch(url, { redirect: "manual" });
+  const res = await fetch(url, { redirect: "manual", headers: CRAWLER });
   return { status: res.status, html: res.status === 200 ? await res.text() : "" };
 }
 
+// News is parked when /news leads elsewhere. Then these lead home, for now (307).
+const NEWS_ADDRESSES = [
+  ["/news", "/"],
+  ["/news/feed.xml", "/"],
+  ["/news/a-post", "/"],
+  ["/nyheter", "/sv"],
+  ["/nyheter/feed.xml", "/sv"],
+  ["/nyheter/ett-inlagg", "/sv"],
+];
+// A link or address to News, in HTML, in the page's data or in Markdown.
+const NEWS_LINK = /["'(=[](?:https?:\/\/[^/"'\s\\]+)?\/(?:news|nyheter)(?=[/"'?#\\)\]])/;
+// /new keeps its own frame: an English root for both languages and no JSON-LD.
+const KEPT = /^\/new\?/;
+
+async function answer(path) {
+  const res = await fetch(`${origin}${path}`, { redirect: "manual" });
+  const location = res.headers.get("location");
+  return { path, status: res.status, to: location ? pathOf(location) : "", html: await res.text() };
+}
+
 const started = Date.now();
-const sitemap = await (await fetch(`${origin}/sitemap.xml`)).text();
+const [sitemap, newsAnswers, llms, missing] = await Promise.all([
+  fetch(`${origin}/sitemap.xml`).then((res) => res.text()),
+  Promise.all(NEWS_ADDRESSES.map(([path]) => answer(path))),
+  answer("/llms.txt"),
+  answer("/check-pages-no-such-page"),
+]);
+const parked = newsAnswers[0].status >= 300 && newsAnswers[0].status < 400;
 const entries = tags(sitemap, /<url>[\s\S]*?<\/url>/g).map((block) => {
   const loc = decode(/<loc>([^<]+)<\/loc>/.exec(block)[1]);
   const twins = Object.fromEntries(
@@ -95,6 +127,7 @@ const pages = await Promise.all(
       ),
       image,
       picture: image ? await picture(image) : null,
+      newsLink: NEWS_LINK.exec(html)?.[0],
     };
   }),
 );
@@ -114,7 +147,7 @@ function problems(p) {
   else if (d < 50 || d > 170) out.push(`description is ${d} characters`);
   else if (descriptions.get(p.description) > 1) out.push("description not unique");
   if (!/^https?:\/\//.test(p.canonical) || pathOf(p.canonical) !== p.path) out.push(`canonical is ${p.canonical || "missing"}`);
-  if (p.htmlLang !== p.lang) out.push(`lang is ${p.htmlLang}, not ${p.lang}`);
+  if (p.htmlLang !== p.lang && !KEPT.test(p.path)) out.push(`lang is ${p.htmlLang}, not ${p.lang}`);
   for (const [lang, path] of p.alternates) {
     if (lang === "x-default" || path === p.path) continue;
     const twin = byPath.get(path);
@@ -123,7 +156,7 @@ function problems(p) {
   }
   if (!p.alternates.some(([lang, path]) => lang === p.lang && path === p.path)) out.push("no hreflang for itself");
   if (p.h1s !== 1) out.push(`${p.h1s} h1`);
-  if (!p.jsonLd.length) out.push("no JSON-LD");
+  if (!p.jsonLd.length && !KEPT.test(p.path)) out.push("no JSON-LD");
   for (const json of p.jsonLd) {
     try {
       const data = JSON.parse(json);
@@ -143,6 +176,7 @@ function problems(p) {
       if (bytes >= 300 * 1024) out.push(`share picture is ${Math.round(bytes / 1024)} KB`);
     }
   }
+  if (parked && p.newsLink) out.push(`links to News, which is parked: ${p.newsLink}`);
   return out;
 }
 
@@ -153,6 +187,23 @@ for (const p of pages) {
   const kb = p.picture ? `${Math.round(p.picture.bytes / 1024)} KB` : "";
   console.log(`${found.length ? "FAIL" : "ok  "} ${p.lang} ${p.path.padEnd(52)} ${String(p.description.length).padStart(3)} ch  ${kb.padStart(6)}  ${p.title}`);
   for (const problem of found) console.log(`       ${problem}`);
+  if (KEPT.test(p.path)) console.log("       kept as it is: lang and JSON-LD not checked");
+}
+
+console.log(`\nNews is ${parked ? "parked" : "on"}.`);
+if (parked) {
+  const news = [
+    ...newsAnswers.map(({ path, status, to }) => {
+      const home = NEWS_ADDRESSES.find(([from]) => from === path)[1];
+      return [status === 307 && to === home, `${path.padEnd(22)} ${status} ${to}`];
+    }),
+    [!NEWS_LINK.test(llms.html), `/llms.txt ${NEWS_LINK.test(llms.html) ? "names" : "does not name"} News`],
+    [missing.status === 404 && !NEWS_LINK.test(missing.html), `the 404 page answers ${missing.status}${NEWS_LINK.test(missing.html) ? " and links to News" : ""}`],
+  ];
+  for (const [good, line] of news) {
+    if (!good) failed++;
+    console.log(`${good ? "ok  " : "FAIL"} ${line}`);
+  }
 }
 console.log(
   `\n${pages.length} pages, ${pictures.size} share pictures, ${failed} failing, ${((Date.now() - started) / 1000).toFixed(1)} s`,

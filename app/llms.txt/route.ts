@@ -1,4 +1,14 @@
-# Pidro
+import { NEWS_ON } from "@/lib/news";
+
+// /llms.txt: what Pidro is and the pages worth reading, for language models.
+// Every fact here is also on a page. News is listed only while it is on.
+export const dynamic = "force-static";
+
+const NEWS =
+  "- [News](https://www.pidro.online/news): what changed in the game, written by Marcel, who builds it. Swedish: [/nyheter](https://www.pidro.online/nyheter). Feeds: [/news/feed.xml](https://www.pidro.online/news/feed.xml), [/nyheter/feed.xml](https://www.pidro.online/nyheter/feed.xml)\n";
+
+export function GET() {
+  const text = `# Pidro
 
 > Pidro is a trick-taking card game for four players in two teams. You can play it for free in the browser at play.pidro.online and in the Pidro app for iPhone, iPad and Android, with friends, with other players or with bots. Oneapps Ab Oy in Närpes, Finland, makes it.
 
@@ -23,9 +33,13 @@ Each page is in English; the Swedish twin follows it.
 
 - [Home](https://www.pidro.online/): what Pidro is and where to play it. Swedish: [/sv](https://www.pidro.online/sv)
 - [How to play Pidro](https://www.pidro.online/how-to-play-pidro): the 14 trumps, a hand in four steps, scoring, and Finnish against Louisiana rules. Swedish: [/regler](https://www.pidro.online/regler)
-- [News](https://www.pidro.online/news): what changed in the game, written by Marcel, who builds it. Swedish: [/nyheter](https://www.pidro.online/nyheter). Feeds: [/news/feed.xml](https://www.pidro.online/news/feed.xml), [/nyheter/feed.xml](https://www.pidro.online/nyheter/feed.xml)
-- [The new Pidro is here](https://www.pidro.online/new): the launch of the new app on 1 December 2026.
+${NEWS_ON ? NEWS : ""}- [The new Pidro is here](https://www.pidro.online/new): the launch of the new app on 1 December 2026.
 - [Contact](https://www.pidro.online/contact): write to Pidro support. Swedish: [/kontakt](https://www.pidro.online/kontakt)
 - [Privacy Policy](https://www.pidro.online/privacy-policy): what the apps and the website collect, why, and for how long.
 - [Terms of Use](https://www.pidro.online/terms-of-use): the terms for playing Pidro, purchases and subscriptions.
 - [Delete your Pidro account](https://www.pidro.online/delete-account): how to delete an account, and what is deleted.
+`;
+  return new Response(text, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}

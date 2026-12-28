@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Lang } from "@/components/home/config";
 import { NEWS_COPY } from "@/components/news/copy";
-import { FEED_HREF } from "./news";
+import { FEED_HREF, NEWS_ON } from "./news";
 
 export const SITE = "https://www.pidro.online";
 
@@ -41,7 +41,8 @@ export function pageMeta({ lang, path, twin, title, description, image, article 
     alternates: {
       canonical: path,
       languages: { ...(en && { en }), ...(sv && { sv }), "x-default": en ?? path },
-      types: { "application/atom+xml": [{ url: FEED_HREF[lang], title: NEWS_COPY[lang].title }] },
+      // The feed, while News is on.
+      ...(NEWS_ON && { types: { "application/atom+xml": [{ url: FEED_HREF[lang], title: NEWS_COPY[lang].title }] } }),
     },
     openGraph: {
       ...(article

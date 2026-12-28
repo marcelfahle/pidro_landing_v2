@@ -3,8 +3,15 @@ const backendOrigin = (
   process.env.PIDRO_BACKEND_ORIGIN || "https://app.pidro.online"
 ).replace(/\/$/, "");
 
+// The switch for News (/news, /nyheter). Off, the site does not link or list it, and
+// its addresses lead home for now. The code stays: set it to true to bring News back.
+const newsOn = false;
+
 const nextConfig = {
   reactStrictMode: true,
+  env: {
+    PIDRO_NEWS: newsOn ? "on" : "off",
+  },
   compiler: {
     styledComponents: true,
   },
@@ -32,12 +39,13 @@ const nextConfig = {
       { source: "/sa-har-aterstaller-du-ditt-losenord-och-loggar-in-i-pidro", destination: "/kontakt", permanent: true },
       { source: "/posts/sa-har-aterstaller-du-ditt-losenord-och-loggar-in-i-pidro", destination: "/kontakt", permanent: true },
       { source: "/posts/how-to-reset-your-password-and-log-in-to-pidro", destination: "/contact", permanent: true },
-      { source: "/blog", destination: "/news", permanent: true },
-      { source: "/changelog", destination: "/news", permanent: true },
+      // The old blog, the old app's changelog and its posts about the old app.
+      { source: "/blog", destination: "/", permanent: true },
+      { source: "/changelog", destination: "/", permanent: true },
       {
         source:
           "/posts/:slug(leaving-a-game-counts-as-a-loss-from-now-on|facebook-login-is-back|player-blacklist|pidro-game-updates-for-september-october|how-to-enjoy-a-game-of-pidro)",
-        destination: "/news",
+        destination: "/",
         permanent: true,
       },
       {
@@ -55,6 +63,13 @@ const nextConfig = {
       // Temporary, so a rollback of the server switch can drop it without stale caches.
       { source: "/beta", destination: "/get", permanent: false },
       { source: "/beta/:path*", destination: "/get", permanent: false },
+      // News is parked: its pages and feeds lead home. Temporary, so it can come back.
+      ...(newsOn
+        ? []
+        : [
+            { source: "/news/:path*", destination: "/", permanent: false },
+            { source: "/nyheter/:path*", destination: "/sv", permanent: false },
+          ]),
     ];
   },
   async rewrites() {
