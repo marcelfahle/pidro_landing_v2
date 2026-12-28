@@ -64,6 +64,7 @@ export function RulesPage({ lang }: { lang: Lang }) {
                     </li>
                   ))}
                 </ul>
+                {"more" in v && v.more && <p className={`${site.text} ${styles.after}`}>{linked(v.more)}</p>}
               </div>
             );
           })}

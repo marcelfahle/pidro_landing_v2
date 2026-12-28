@@ -37,6 +37,8 @@ export interface RulesCopy {
       title: string;
       tag: string;
       rows: [string, string, string, string];
+      // A link to the page on Louisiana Pedro, which is in English only.
+      more?: string;
     };
     // Links to the pages on Pidro's cousins, which are in English only.
     cousins?: string;
@@ -50,12 +52,12 @@ export interface RulesCopy {
 export const RULES_COPY: Record<Lang, RulesCopy> = {
   en: {
     meta: {
-      title: "How to Play Pidro: Rules in 2 Minutes",
+      title: "How to Play Pedro (Pidro): Rules in 2 Minutes",
       description:
-        "Learn Pidro fast with the 14-card trump ladder, the Wrong 5 rule, scoring to 62, and the difference between Finnish Pidro and Louisiana Pidro.",
+        "Learn Pedro (Pidro) in two minutes: the 14-card trump ladder, the Wrong 5 rule, scoring to 62, and how Finnish and Louisiana rules differ.",
     },
-    title: "How to play Pidro",
-    hook: "Four players, two against two. Once trumps are named, only one suit counts, plus the other five of the same color.",
+    title: "How to play Pedro (Pidro)",
+    hook: "Pedro, or Pidro as Finland calls it, is a card game for four players, two against two. Once trumps are named, only one suit counts, plus the other five of the same color.",
     ladder: {
       heading: "The 14 trumps, from highest to lowest",
       wrongFiveNote:
@@ -67,13 +69,13 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
       items: [
         {
           num: "1",
-          title: "Deal 9 cards and bid (6 to 14)",
-          body: "Everyone gets 9 cards. Starting left of the dealer, players bid how many of the 14 points their partnership can take, or pass. The highest bidder names the trump suit.",
+          title: "Deal 9 cards and bid (up to 14)",
+          body: "Everyone gets 9 cards. Starting left of the dealer, players bid how many of the 14 points their partnership can take, or pass. The lowest bid is 6 in Finnish rules and 7 in Louisiana. The highest bidder names the trump suit.",
         },
         {
           num: "2",
           title: "Keep only trumps, refill to 6",
-          body: "In Finnish rules, the other three discard all non-trump cards and get dealt back up to 6 cards from the deck. The dealer keeps their cards, takes the rest of the deck and picks the best 6. Only trumps will be played.",
+          body: "Everyone, the dealer too, discards all non-trump cards. The other three get dealt back up to 6 cards from the deck. The dealer takes the rest of the deck and picks the best 6. In Finnish rules only trumps will be played. In Louisiana, the cards you draw stay in your hand, trumps or not.",
         },
         {
           num: "3",
@@ -111,14 +113,15 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
         ],
       },
       louisiana: {
-        title: "Louisiana Pidro",
+        title: "Louisiana Pedro",
         tag: "All suits in play",
         rows: [
           "Lowest bid is 7. Game to 62.",
           "When trump is led, play a trump. If you have none, you are out of the hand.",
-          "When another suit is led, follow it or play a trump. If you can't follow, play any card.",
+          "When another suit is led, most tables let you follow it or play a trump. If you can't follow, play any card.",
           "The highest trump wins, otherwise the highest card of the suit led. The hand ends with the last trump.",
         ],
+        more: "Read [the full Louisiana Pedro rules](/louisiana-pedro-rules): follow suit, strict and cutthroat, big bids, the odd cases, and a whole hand played card by card.",
       },
       cousins:
         "Pidro's American cousins have their own pages: [how to play Pitch](/how-to-play-pitch) and [how to play Cinch](/how-to-play-cinch).",
