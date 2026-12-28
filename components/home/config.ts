@@ -14,6 +14,8 @@ export const LESSON_HREF: string | null = null;
 
 export const RULES_HREF: Record<Lang, string> = { en: "/how-to-play-pidro", sv: "/regler" };
 export const HOME_HREF: Record<Lang, string> = { en: "/", sv: "/sv" };
+// Pedro as Louisiana plays it, in English only.
+export const LOUISIANA_HREF = "/louisiana-pedro-rules";
 
 // A card is its file name in public/home/cards, such as "hearts_14".
 export const cardSrc = (id: string) => `/home/cards/${id}.svg`;

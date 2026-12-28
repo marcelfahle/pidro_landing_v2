@@ -133,8 +133,8 @@ function Blocks({ blocks }: { blocks: Block[] }) {
   });
 }
 
-// The rules of a game we have no tables for, Pitch or Cinch, in the look of the Pidro
-// rules. English only: the language link goes to the Swedish home page.
+// The rules of Pitch, Cinch or Louisiana Pedro, in the look of the Pidro rules. English
+// only: the language link goes to the Swedish home page.
 export function CousinPage({ c }: { c: CousinCopy }) {
   return (
     <div lang="en" data-page="" className={site.page}>

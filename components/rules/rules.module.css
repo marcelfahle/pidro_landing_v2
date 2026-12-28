@@ -60,6 +60,11 @@ h2.flush {
   gap: 32px;
 }
 
+/* A step may hold the row of trumps, which scrolls inside the step on a phone. */
+.steps > li {
+  min-width: 0;
+}
+
 .columns {
   margin-top: 24px;
   display: grid;

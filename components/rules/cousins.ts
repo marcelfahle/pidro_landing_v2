@@ -28,13 +28,13 @@ export interface CousinCopy {
 }
 
 const PAGAT_PITCH = "https://www.pagat.com/allfours/pitch.html";
-const PAGAT_PEDRO = "https://www.pagat.com/allfours/pedro.html";
+export const PAGAT_PEDRO = "https://www.pagat.com/allfours/pedro.html";
 const PAGAT_ALL_FOURS = "https://www.pagat.com/allfours/allfours.html";
 const BICYCLE_PITCH = "https://bicyclecards.com/how-to-play/pitch";
 const BICYCLE_CINCH = "https://bicyclecards.com/rules/cinch";
 
 // A trick in a table: each seat stays with its card, and each card with its value.
-const trick = (row: string[]) =>
+export const trick = (row: string[]) =>
   row.map((cell) => cell.replace(/(North|East|South|West) /g, "$1\u00a0").replace(/([♥♦♠♣]) (\d)/g, "$1\u00a0$2"));
 
 export const PITCH: CousinCopy = {
