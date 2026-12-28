@@ -230,10 +230,8 @@
   grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
   gap: 48px 40px;
   align-items: center;
-}
-
-.friendsText {
-  padding: 72px 0 24px;
+  padding-top: 72px;
+  padding-bottom: 72px;
 }
 
 .strong {
@@ -241,16 +239,10 @@
 }
 
 .twoPhones {
-  --w: min(264px, 42vw);
-  height: calc(var(--w) * 1.72);
-  padding-top: 64px;
+  --w: min(246px, 42vw);
   display: flex;
   justify-content: center;
   gap: 24px;
-}
-
-.lower {
-  margin-top: 56px;
 }
 
 .measure {

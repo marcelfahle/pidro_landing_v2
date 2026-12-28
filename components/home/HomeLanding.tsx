@@ -67,7 +67,7 @@ export function HomeLanding({ lang }: { lang: Lang }) {
 
       <section className={styles.dark}>
         <div className={`${site.wrap} ${styles.friends}`}>
-          <div className={styles.friendsText}>
+          <div>
             <h2 className={site.h2}>{c.friends.title}</h2>
             <p className={`${site.text} ${styles.strong} ${styles.gap16}`}>{c.friends.body[0]}</p>
             <p className={`${site.text} ${styles.strong}`}>{c.friends.body[1]}</p>
@@ -75,12 +75,12 @@ export function HomeLanding({ lang }: { lang: Lang }) {
           <div className={styles.twoPhones}>
             <div className={styles.phone}>
               <div className={styles.screen}>
-                <Image src={shots.friends} alt={c.friends.tableAlt} sizes="(max-width: 628px) 42vw, 264px" className={styles.plate} />
+                <Image src={shots.friends} alt={c.friends.tableAlt} sizes="(max-width: 585px) 42vw, 246px" className={styles.plate} />
               </div>
             </div>
-            <div className={`${styles.phone} ${styles.lower}`}>
+            <div className={styles.phone}>
               <div className={styles.screen}>
-                <Image src={shots.lobby} alt={c.friends.lobbyAlt} sizes="(max-width: 628px) 42vw, 264px" className={styles.plate} />
+                <Image src={shots.lobby} alt={c.friends.lobbyAlt} sizes="(max-width: 585px) 42vw, 246px" className={styles.plate} />
               </div>
             </div>
           </div>
