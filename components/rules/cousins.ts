@@ -31,6 +31,7 @@ const PAGAT_PITCH = "https://www.pagat.com/allfours/pitch.html";
 const PAGAT_PEDRO = "https://www.pagat.com/allfours/pedro.html";
 const PAGAT_ALL_FOURS = "https://www.pagat.com/allfours/allfours.html";
 const BICYCLE_PITCH = "https://bicyclecards.com/how-to-play/pitch";
+const BICYCLE_CINCH = "https://bicyclecards.com/rules/cinch";
 
 // A trick in a table: each seat stays with its card, and each card with its value.
 const trick = (row: string[]) =>
@@ -253,6 +254,192 @@ export const PITCH: CousinCopy = {
     heading: "Further reading",
     body: [
       `John McLeod's pages on Pagat go further: [Pitch and Setback](${PAGAT_PITCH}), with many more ways to play, and [All Fours](${PAGAT_ALL_FOURS}), the game it grew from.`,
+    ],
+  },
+};
+
+export const CINCH: CousinCopy = {
+  path: "/how-to-play-cinch",
+  meta: {
+    title: "How to Play Cinch (Double Pedro): Rules and Scoring",
+    description:
+      "Cinch rules for four players: nine cards, bids up to 14, the 14 trumps with both fives, the draw to six, cinching, scoring to 51, and a hand counted card by card.",
+  },
+  game: { name: "Cinch", alternateName: ["Double Pedro", "High Five"], players: 4 },
+  sources: [BICYCLE_CINCH, PAGAT_PEDRO],
+  title: "How to play Cinch",
+  hook: "Cinch is a card game for four players in two teams. It is also called Double Pedro, or High Five.",
+  lead: [
+    "Each player gets nine cards and may bid once. A bid is the number of the hand's 14 points your team says it will win. The highest bidder names trumps, the suit that beats all the others.",
+    "The other three throw away every card that is not a trump and draw back up to six. The dealer picks from the rest of the deck. Then you play six tricks: one card each, and the highest trump wins. The points are in the ace, jack, 10, 2 and both fives of trumps. The first team to 51 wins.",
+  ],
+  sections: [
+    {
+      id: "trumps",
+      heading: "The 14 trumps, from highest to lowest",
+      blocks: [
+        { trumps: "The 14 trumps, from highest to lowest" },
+        "Here hearts are trumps. The 5 of diamonds, the other five of the same color, is a trump too. It ranks just below the 5 of hearts.",
+        "The ace, jack, 10 and 2 of trumps are worth 1 point each. Each five is worth 5. That makes 14 points in all.",
+        "In the other suits the ace is highest and the 2 is lowest. While hearts are trumps, diamonds have no 5.",
+      ],
+    },
+    {
+      id: "rules",
+      heading: "One hand, step by step",
+      blocks: [
+        {
+          steps: [
+            {
+              title: "Deal nine cards each",
+              body: [
+                "Use a deck of 52 cards, without jokers. Partners sit across from each other. The dealer deals to the left, three cards at a time, until everyone has nine. The rest of the deck stays face down. The player on the dealer's left deals the next hand.",
+              ],
+            },
+            {
+              title: "Bid once around the table",
+              body: [
+                "A bid is a promise: how many of the 14 points your team will win. The player on the dealer's left bids first, and the bidding goes around once.",
+                "Each player bids or passes. Each bid must be higher than the one before. The highest bid is 14.",
+                "Bicycle names no lowest bid, and does not say what happens if everyone passes. Agree on both before you start. In Pagat's rules the lowest bid is 7, and if the other three pass, the dealer must bid 7. Some tables start at 6.",
+              ],
+            },
+            {
+              title: "Name trumps and draw",
+              body: [
+                "The highest bidder names trumps.",
+                "The other three players throw away, face down, every card that is not a trump.",
+                "The dealer gives each of them enough cards to have six.",
+                "The dealer throws away any cards they like, then looks through the rest of the deck and picks cards to make six. This is called robbing the pack.",
+                "If you have more than six trumps, keep six and show the others to the table. They are out of the hand. Keep every trump that scores. In Bicycle's rules, if an opponent of the bidder throws away a scoring trump by mistake, its points go to the bidder's team.",
+              ],
+            },
+            {
+              title: "Play six tricks",
+              body: [
+                "The bidder plays the first card. It may be any card. Going to the left, each player adds one card. The four cards together are called a trick.",
+                "If the first card is a trump, play a trump if you have one. If you have none, play any card.",
+                "If the first card is another suit, play that suit or a trump. You may trump even when you have that suit. If you have none of that suit, play any card.",
+                "The highest trump wins the trick. If there is no trump in it, the highest card of the first card's suit wins. The winner plays the first card of the next trick.",
+                "The other five counts as a trump in all of this.",
+              ],
+            },
+            {
+              title: "Count the points",
+              body: [
+                "Each team adds up the scoring trumps in its tricks: 1 for the ace, the jack, the 10 and the 2, and 5 for each five. When every scoring trump is in play, the two teams' points add up to 14.",
+              ],
+            },
+            {
+              title: "Score the hand",
+              body: [
+                "If the bidders won at least as many points as they bid, the team with more points scores the difference. So either team can score. If the bid is made and both teams won 7, nobody scores.",
+                "If the bidders won fewer points than they bid, the other team scores 14, plus the points the bidders fell short.",
+                "Nobody loses points, so a score never goes below zero.",
+              ],
+            },
+            {
+              title: "Win the game",
+              body: ["The first team to 51 wins. Only one team scores in each hand, so both can't get there together."],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "cinching",
+      heading: "What cinching means",
+      blocks: [
+        "When the first card of a trick is not a trump, the third player often plays a trump higher than the five. That is cinching.",
+        "It stops the last player from winning the trick with a five and keeping its 5 points. A five can still be played on the trick, but it can't win it.",
+      ],
+    },
+    {
+      id: "example",
+      heading: "One hand, counted card by card",
+      blocks: [
+        "North and South play against East and West. West deals. North passes, East bids 7, South bids 8, and West passes. South names hearts. After the draw, all 14 trumps are in play, and the hands are:",
+        {
+          table: {
+            caption: "The four hands after the draw",
+            head: ["Player", "Cards"],
+            rows: [
+              ["North", "J♥ 10♥ 5♥ 3♥ A♣ 6♠"],
+              ["East", "9♥ 8♥ 5♦ Q♣ 10♠ 8♦"],
+              ["South", "A♥ Q♥ 2♥ 9♣ 7♠ 4♦"],
+              ["West", "K♥ 7♥ 6♥ 4♥ 4♠ K♦"],
+            ],
+          },
+        },
+        {
+          table: {
+            caption: "The six tricks, with the points in each",
+            head: ["Trick", "Cards, in the order played", "Won by", "Points"],
+            rows: [
+              trick(["1", "South A♥, West 4♥, North 5♥, East 8♥", "South", "A♥ 1 + 5♥ 5 = 6"]),
+              trick(["2", "South 9♣, West K♦, North 10♥, East Q♣", "North", "10♥ 1 = 1"]),
+              trick(["3", "North A♣, East 8♦, South 4♦, West 6♥", "West", "0"]),
+              trick(["4", "West K♥, North 3♥, East 5♦, South Q♥", "West", "5♦ 5 = 5"]),
+              trick(["5", "West 4♠, North 6♠, East 10♠, South 7♠", "East", "0"]),
+              trick(["6", "East 9♥, South 2♥, West 7♥, North J♥", "North", "J♥ 1 + 2♥ 1 = 2"]),
+            ],
+          },
+        },
+        {
+          list: [
+            "Trick 1: North plays the 5 of hearts under South's ace. Nothing beats the ace, so the five is safe.",
+            "Trick 2 is a cinch. If North played the ace of clubs, East, who plays last, could trump with the 5 of diamonds and win. North trumps with the 10 instead, and East can't.",
+            "Trick 3: West has no clubs and trumps with the 6 to win the lead.",
+            "Trick 4: the king is now the highest trump left, so East plays the 5 of diamonds under it. South plays the queen and keeps the 2.",
+            "Trick 6: North's jack wins, and the 2 of hearts with it.",
+          ],
+        },
+        "North and South won 6 + 1 + 2 = 9 points. East and West won 5. North and South bid 8 and made it, so the team with more points scores the difference: North and South score 9 − 5 = 4.",
+        "If South had bid 10, the bid would have failed by 1. East and West would have scored 14 + 1 = 15.",
+      ],
+    },
+    {
+      id: "rule-books",
+      heading: "Where the rule books differ",
+      blocks: [
+        `This page follows [Bicycle's rules](${BICYCLE_CINCH}), from the playing card maker. [Pagat](${PAGAT_PEDRO}), John McLeod's card game site, differs in a few places. Agree on these before you start.`,
+        {
+          list: [
+            "The lowest bid. Pagat makes it 7. Bicycle names none, and its own example is a bid of 6.",
+            "The 2 of trumps. Bicycle gives its point to the team that wins it in a trick. Pagat gives it to the team that was dealt it.",
+            "The dealer's pick. Pagat says the dealer must take every trump left in the deck. Bicycle lets the dealer pick any cards.",
+            "More than six trumps. Pagat lets you keep them and play the extras with your first card, in a stack: only the top card counts, and you may not hide a scoring trump under it.",
+            "The score. Pagat calls this scoring the one most books give. Its main rules score like Pitch: each team scores what it won, bidders who fail lose their bid, and the first team to 62 wins.",
+            "The target. Bicycle plays to 51. Pagat lists 51, 52, 56 and 61.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "pidro",
+      heading: "How Cinch differs from Pidro at our tables",
+      blocks: [
+        "Our Louisiana tables play Pidro. Most of it is Cinch: nine cards each, the same 14 trumps and 14 points, and the bidder names trumps and plays first. When the first card is not a trump, you follow suit or play a trump. Five things differ.",
+        {
+          list: [
+            "The score. At our tables each team keeps the points it won. If the bidders fall short, they lose their bid, and a score can go below zero. In Cinch the team with more points scores the difference.",
+            "The target. Our tables play to 62. Cinch goes to 51.",
+            "The lowest bid. Our tables start at 7. Bicycle's Cinch names no lowest bid.",
+            "The 2 of trumps. At our tables its point always stays with the pair that played it. In Bicycle's Cinch it goes to the team that wins the trick.",
+            "No trumps left. At our tables, if a trump is led and you have none, you are out of the hand, and the hand ends with the last trump. In Cinch you play any card, and all six tricks are played.",
+          ],
+        },
+      ],
+    },
+  ],
+  cta: {
+    heading: "The closest game you can play here: Pidro",
+    body: "You can't play Cinch on this site. Pidro is the nearest game we have, and its Louisiana rules are the closest to Cinch. It is free in the app and in your browser. [How to play Pidro](/how-to-play-pidro).",
+  },
+  further: {
+    heading: "Further reading",
+    body: [
+      `John McLeod's page on Pagat covers [Pedro, Cinch and their relatives](${PAGAT_PEDRO}), from Finland's Pidro to Maine's Eighty-Three. For the older game with four points, and a table of the whole family, see [how to play Pitch](/how-to-play-pitch).`,
     ],
   },
 };
