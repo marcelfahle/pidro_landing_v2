@@ -104,8 +104,8 @@ export function rulesGraph(lang: Lang) {
   );
 }
 
-// Pitch or Cinch: an article about a cousin of Pidro, and the pages its rules come from.
-export function cousinGraph(c: CousinCopy, page: "pitch" | "cinch") {
+// Pitch, Cinch or Louisiana Pedro: an article about the game, and the pages its rules come from.
+export function cousinGraph(c: CousinCopy, page: "pitch" | "cinch" | "louisiana") {
   const url = at(c.path);
   return graph(
     {

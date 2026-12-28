@@ -1,11 +1,13 @@
 import Link from "next/link";
-import type { Lang } from "@/components/home/config";
+import { LOUISIANA_HREF, type Lang } from "@/components/home/config";
 import { COPY } from "@/components/home/copy";
 import styles from "./site.module.css";
 
 export function SiteFooter({ lang }: { lang: Lang }) {
   const c = COPY[lang].footer;
   const links: Array<[string, string]> = [
+    // The Louisiana page is in English only.
+    ...(lang === "en" ? [[LOUISIANA_HREF, COPY.en.footer.louisiana] as [string, string]] : []),
     [lang === "sv" ? "/kontakt" : "/contact", c.contact],
     ["/privacy-policy", c.privacy],
     ["/terms-of-use", c.terms],

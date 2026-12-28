@@ -32,7 +32,8 @@ Pidro is free. Pidro Premium takes away the ads and lets you choose how your tab
 Each page is in English; the Swedish twin follows it.
 
 - [Home](https://www.pidro.online/): what Pidro is and where to play it. Swedish: [/sv](https://www.pidro.online/sv)
-- [How to play Pidro](https://www.pidro.online/how-to-play-pidro): the 14 trumps, a hand in four steps, scoring, and Finnish against Louisiana rules. Swedish: [/regler](https://www.pidro.online/regler)
+- [How to play Pedro (Pidro)](https://www.pidro.online/how-to-play-pidro): the 14 trumps, a hand in four steps, scoring, and Finnish against Louisiana rules. Swedish: [/regler](https://www.pidro.online/regler)
+- [Louisiana Pedro rules](https://www.pidro.online/louisiana-pedro-rules): Pedro as Louisiana plays it, from the deal to the score; the three styles (follow suit, strict and cutthroat); big bids, the dealer stuck at 6 and the game to 52; the odd cases; and a whole hand played card by card. English only. Our Louisiana tables play follow suit, to 62, and a dealer the other three passed to must bid at least 7.
 - [How to play Pitch](https://www.pidro.online/how-to-play-pitch): Pitch, also called Setback or High-Low-Jack, for four in two teams; a hand counted card by card; draw, cutthroat, five-point and 10-point Pitch; and a table of the All Fours family. English only. You can't play Pitch on this site.
 - [How to play Cinch](https://www.pidro.online/how-to-play-cinch): Cinch, also called Double Pedro or High Five; a hand counted card by card; what cinching means; and how it differs from Pidro at our Louisiana tables. English only. You can't play Cinch on this site.
 ${NEWS_ON ? NEWS : ""}- [The new Pidro is here](https://www.pidro.online/new): the launch of the new app on 1 December 2026.

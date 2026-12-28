@@ -228,7 +228,7 @@ export const PITCH: CousinCopy = {
       id: "family",
       heading: "The family: All Fours, Pitch, Pedro, Cinch and Pidro",
       blocks: [
-        "Pitch is the old English game of All Fours with a bid added. Pedro made the 5 of trumps worth 5 points. Cinch, also called Double Pedro, makes the other 5 of the same color a trump worth 5 too. Pidro is that 14-point game as it is played in Finland's Ostrobothnia, with rules of its own. Louisiana plays it as Pedro.",
+        "Pitch is the old English game of All Fours with a bid added. Pedro made the 5 of trumps worth 5 points. Cinch, also called Double Pedro, makes the other 5 of the same color a trump worth 5 too. Pidro is that 14-point game as it is played in Finland's Ostrobothnia, with rules of its own. Louisiana plays it as Pedro: see [the Louisiana Pedro rules](/louisiana-pedro-rules).",
         {
           table: {
             caption: "The All Fours family",
@@ -419,7 +419,7 @@ export const CINCH: CousinCopy = {
       id: "pidro",
       heading: "How Cinch differs from Pidro at our tables",
       blocks: [
-        "Our Louisiana tables play Pidro. Most of it is Cinch: nine cards each, the same 14 trumps and 14 points, and the bidder names trumps and plays first. When the first card is not a trump, you follow suit or play a trump. Five things differ.",
+        "Our Louisiana tables play Pidro, the game Louisiana calls Pedro. Most of it is Cinch: nine cards each, the same 14 trumps and 14 points, and the bidder names trumps and plays first. When the first card is not a trump, you follow suit or play a trump. Five things differ.",
         {
           list: [
             "The score. At our tables each team keeps the points it won. If the bidders fall short, they lose their bid, and a score can go below zero. In Cinch the team with more points scores the difference.",
@@ -429,6 +429,7 @@ export const CINCH: CousinCopy = {
             "No trumps left. At our tables, if a trump is led and you have none, you are out of the hand, and the hand ends with the last trump. In Cinch you play any card, and all six tricks are played.",
           ],
         },
+        "[The Louisiana Pedro rules](/louisiana-pedro-rules) explain the whole game, with a hand played card by card.",
       ],
     },
   ],

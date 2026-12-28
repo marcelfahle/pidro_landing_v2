@@ -5,7 +5,7 @@ import friendsEn from "@/public/home/shots/friends-table-en.png";
 import friendsSv from "@/public/home/shots/friends-table-sv.png";
 import lobbyEn from "@/public/home/shots/lobby-rules-en.png";
 import lobbySv from "@/public/home/shots/lobby-rules-sv.png";
-import { cardSrc, HOME_HREF, LESSON_HREF, RULES_HREF, type Lang } from "./config";
+import { cardSrc, HOME_HREF, LESSON_HREF, LOUISIANA_HREF, RULES_HREF, type Lang } from "./config";
 import { COPY } from "./copy";
 import { PhoneTable } from "./PhoneTable";
 import { StoreButtons } from "./StoreButtons";
@@ -96,7 +96,8 @@ export function HomeLanding({ lang }: { lang: Lang }) {
           {(
             [
               [c.about.finnish, RULES_HREF[lang]],
-              [c.about.louisiana, `${RULES_HREF[lang]}#louisiana`],
+              // The Louisiana page is in English only.
+              [c.about.louisiana, lang === "en" ? LOUISIANA_HREF : `${RULES_HREF[lang]}#louisiana`],
             ] as const
           ).map(([r, href]) => (
             <div key={href}>

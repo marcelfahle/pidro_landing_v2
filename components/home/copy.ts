@@ -37,6 +37,7 @@ export const COPY = {
       privacy: "Privacy",
       terms: "Terms",
       deleteAccount: "Delete account",
+      louisiana: "Louisiana Pedro rules",
     },
     stores: {
       appStore: "Download on the App Store",

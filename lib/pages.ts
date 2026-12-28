@@ -6,6 +6,7 @@ export const PAGES = {
   rules: { en: "/how-to-play-pidro", sv: "/regler", updated: "2026-12-28" },
   pitch: { en: "/how-to-play-pitch", updated: "2026-12-28" },
   cinch: { en: "/how-to-play-cinch", updated: "2026-12-28" },
+  louisiana: { en: "/louisiana-pedro-rules", updated: "2026-12-28" },
   launch: { en: "/new?lang=en", sv: "/new?lang=sv", updated: "2026-12-27" },
   contact: { en: "/contact", sv: "/kontakt", updated: "2026-12-01" },
   privacy: { en: "/privacy-policy", updated: "2026-12-27" },

@@ -54,7 +54,7 @@ const nextConfig = {
         destination: "/how-to-play-pidro",
         permanent: true,
       },
-      { source: "/pidro-a-fantastic-alternative-to-pedro", destination: "/how-to-play-pidro", permanent: true },
+      { source: "/pidro-a-fantastic-alternative-to-pedro", destination: "/louisiana-pedro-rules", permanent: true },
       // The in-app purchase pages showed Pidro Classic's prices.
       { source: "/in-app-purchases-:store", destination: "/terms-of-use", permanent: true },
       { source: "/subscription-cancellation", destination: "/terms-of-use", permanent: true },
