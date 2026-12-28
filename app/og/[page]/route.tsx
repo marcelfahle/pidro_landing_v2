@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { CONTACT_COPY } from "@/components/contact/copy";
 import { NEWS_COPY } from "@/components/news/copy";
+import { CINCH, PITCH } from "@/components/rules/cousins";
 import { RULES_COPY } from "@/components/rules/copy";
 import { getNews } from "@/lib/news";
 import { toPalettePng } from "@/lib/png8";
@@ -19,6 +20,8 @@ export const revalidate = 300;
 const FIXED: Record<string, string> = {
   "rules-en": RULES_COPY.en.title,
   "rules-sv": RULES_COPY.sv.title,
+  pitch: PITCH.title,
+  cinch: CINCH.title,
   "news-en": NEWS_COPY.en.title,
   "news-sv": NEWS_COPY.sv.title,
   "contact-en": CONTACT_COPY.en.title,

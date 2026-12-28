@@ -1,5 +1,6 @@
 import { HOME_HREF, STORE_LINKS, BROWSER_LINK, type Lang } from "@/components/home/config";
 import { COPY } from "@/components/home/copy";
+import type { CousinCopy } from "@/components/rules/cousins";
 import { RULES_COPY } from "@/components/rules/copy";
 import { SITE } from "./meta";
 import { PAGES } from "./pages";
@@ -100,5 +101,33 @@ export function rulesGraph(lang: Lang) {
       },
     },
     crumbs(lang, [[c.title, PAGES.rules[lang]]]),
+  );
+}
+
+// Pitch or Cinch: an article about a cousin of Pidro, and the pages its rules come from.
+export function cousinGraph(c: CousinCopy, page: "pitch" | "cinch") {
+  const url = at(c.path);
+  return graph(
+    {
+      "@type": "Article",
+      "@id": `${url}#article`,
+      url,
+      mainEntityOfPage: url,
+      headline: c.title,
+      description: c.meta.description,
+      inLanguage: "en",
+      dateModified: PAGES[page].updated,
+      image: at(`/og/${page}`),
+      author: ORG,
+      publisher: ORG,
+      about: {
+        "@type": "Game",
+        name: c.game.name,
+        alternateName: c.game.alternateName,
+        ...(c.game.players && { numberOfPlayers: { "@type": "QuantitativeValue", value: c.game.players } }),
+      },
+      citation: c.sources,
+    },
+    crumbs("en", [[c.title, c.path]]),
   );
 }
