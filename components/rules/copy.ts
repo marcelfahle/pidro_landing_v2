@@ -38,6 +38,8 @@ export interface RulesCopy {
       tag: string;
       rows: [string, string, string, string];
     };
+    // Links to the pages on Pidro's cousins, which are in English only.
+    cousins?: string;
   };
   cta: {
     heading: string;
@@ -118,6 +120,8 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
           "The highest trump wins, otherwise the highest card of the suit led. The hand ends with the last trump.",
         ],
       },
+      cousins:
+        "Pidro's American cousins have their own pages: [how to play Pitch](/how-to-play-pitch) and [how to play Cinch](/how-to-play-cinch).",
     },
     cta: {
       heading: "Easiest way to learn? Play one hand against the bots.",

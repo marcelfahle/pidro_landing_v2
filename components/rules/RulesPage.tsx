@@ -3,6 +3,7 @@ import { RULES_HREF, type Lang } from "@/components/home/config";
 import { StoreButtons } from "@/components/home/StoreButtons";
 import { TrumpRow } from "@/components/home/TrumpRow";
 import { RULES_COPY } from "./copy";
+import { linked } from "./CousinPage";
 import { TrickQuiz } from "./TrickQuiz";
 import site from "../site.module.css";
 import styles from "./rules.module.css";
@@ -67,6 +68,9 @@ export function RulesPage({ lang }: { lang: Lang }) {
             );
           })}
         </div>
+        {c.variants.cousins && (
+          <p className={`${site.text} ${styles.measure} ${styles.after}`}>{linked(c.variants.cousins)}</p>
+        )}
       </section>
 
       <section className={`${site.wrap} ${styles.section} ${styles.cta}`}>

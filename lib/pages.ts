@@ -3,7 +3,7 @@
 // data say it. The news pages take their dates from the posts.
 export const PAGES = {
   home: { en: "/", sv: "/sv", updated: "2026-12-27" },
-  rules: { en: "/how-to-play-pidro", sv: "/regler", updated: "2026-12-27" },
+  rules: { en: "/how-to-play-pidro", sv: "/regler", updated: "2026-12-28" },
   pitch: { en: "/how-to-play-pitch", updated: "2026-12-28" },
   cinch: { en: "/how-to-play-cinch", updated: "2026-12-28" },
   launch: { en: "/new?lang=en", sv: "/new?lang=sv", updated: "2026-12-27" },
