@@ -75,7 +75,7 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
         {
           num: "2",
           title: "Keep only trumps, refill to 6",
-          body: "Everyone, the dealer too, discards all non-trump cards. The other three get dealt back up to 6 cards from the deck. The dealer takes the rest of the deck and picks the best 6. In Finnish rules only trumps will be played. In Louisiana, the cards you draw stay in your hand, trumps or not.",
+          body: "The other three discard all non-trump cards and get dealt back up to 6 cards from the deck. The dealer takes the rest of the deck and picks the best 6. In Finnish rules the dealer picks from all nine of their cards too, and only trumps will be played. In Louisiana the dealer discards non-trump cards first, and the other cards you draw can be played.",
         },
         {
           num: "3",
@@ -118,7 +118,7 @@ export const RULES_COPY: Record<Lang, RulesCopy> = {
         rows: [
           "Lowest bid is 7. Game to 62.",
           "When trump is led, play a trump. If you have none, you are out of the hand.",
-          "When another suit is led, most tables let you follow it or play a trump. If you can't follow, play any card.",
+          "When another suit is led, follow it or play a trump. If you can't follow, play any card. Some tables play this rule stricter or looser.",
           "The highest trump wins, otherwise the highest card of the suit led. The hand ends with the last trump.",
         ],
         more: "Read [the full Louisiana Pedro rules](/louisiana-pedro-rules): follow suit, strict and cutthroat, big bids, the odd cases, and a whole hand played card by card.",

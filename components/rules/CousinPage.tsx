@@ -43,7 +43,13 @@ function Blocks({ blocks }: { blocks: Block[] }) {
     if (typeof block === "string") {
       return (
         <p key={i} className={`${site.text} ${styles.measure} ${styles.para}`}>
-          {linked(block)}
+          {block.startsWith("Example. ") ? (
+            <>
+              <strong>Example.</strong> {linked(block.slice(9))}
+            </>
+          ) : (
+            linked(block)
+          )}
         </p>
       );
     }
